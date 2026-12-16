@@ -39,8 +39,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         self.stdout.write('Memulai proses seed_data BMT Amanah Ummah (data riil bmtaum.co.id)...')
+        force = bool(options.get('reset'))
 
-        if options.get('reset'):
+        if force:
             Pengurus.objects.all().delete()
             Layanan.objects.all().delete()
             Berita.objects.all().delete()
@@ -52,26 +53,24 @@ class Command(BaseCommand):
             'nama': 'BMT Amanah Ummah',
             'nama_singkat': 'BMT AUM',
             'jenis': Profil.JenisOrganisasi.AUM_EKONOMI,
-            'organisasi_induk': 'PDM Sukoharjo / Lingkungan UMS (PCM Kartasura)',
+            'organisasi_induk': 'Lingkungan Universitas Muhammadiyah Surakarta (UMS) · Kab. Sukoharjo',
             'tagline': 'Menjadi Mitra Bisnis yang Profesional, Berintegritas & Bermanfaat bagi Ummat',
             'tentang': (
-                'BMT AUM atau juga dikenal sebagai BMT Amanah Ummah adalah lembaga keuangan syariah yang '
-                'menghimpun dana dari anggota dalam bentuk simpanan/tabungan dan menyalurkannya kembali dalam '
-                'bentuk pembiayaan menggunakan sistem bagi hasil. BMT Amanah Ummah melaksanakan dua kegiatan '
-                'utama, yakni kegiatan bisnis (Tamwil) untuk membantu pengusaha kecil melalui pembiayaan modal '
-                'kerja, serta kegiatan sosial (Maal) untuk meringankan beban ekonomi masyarakat melalui '
-                'pengelolaan zakat, infak, dan sedekah.'
+                'KSPPS BMT Amanah Ummah (BMT AUM) adalah lembaga keuangan mikro syariah berbadan hukum koperasi '
+                'yang menghimpun dana anggota dalam bentuk simpanan dan menyalurkannya kembali melalui pembiayaan '
+                'berbasis bagi hasil. BMT Amanah Ummah menjalankan dua pilar utama, yakni kegiatan bisnis (Tamwil) '
+                'untuk mendukung permodalan usaha mikro dan UKM, serta kegiatan sosial (Maal) melalui pengelolaan '
+                'zakat, infak, dan sedekah (ZIS) bagi masyarakat.'
             ),
             'sejarah': (
                 'Berawal dari gagasan dosen-dosen Fakultas Agama Islam (FAI) Jurusan Syariah Universitas '
-                'Muhammadiyah Surakarta (UMS) untuk membangun laboratorium perbankan Islam sebagai sarana '
-                'belajar dan praktik perbankan syariah. Gagasan tersebut diwujudkan dalam bentuk Baitul Maal '
-                'wat Tamwil (BMT) yang semula bernama BMT UMS dengan dukungan rektorat, para dekan di '
-                'lingkungan UMS, serta tokoh masyarakat, sebelum kemudian berganti nama menjadi BMT Amanah Ummah.\n\n'
-                'Pada tanggal 5 Oktober 1999, BMT Amanah Ummah resmi berdiri dan diresmikan oleh Bapak Firman '
-                'Sofyan (Direktur BMI Cabang Semarang) bersama Prof. Drs. H. Dochak Latief (Rektor UMS) dan '
-                'Drs. Waston, M.Hum. (Dekan FAI UMS sekaligus Presiden Komisaris pertama), dengan modal awal '
-                'terkumpul sebesar Rp32.500.000,00.'
+                'Muhammadiyah Surakarta (UMS) untuk membangun laboratorium perbankan Islam sebagai sarana belajar '
+                'dan praktik perbankan syariah. Gagasan tersebut diwujudkan dalam bentuk Baitul Maal wat Tamwil '
+                '(BMT) bernama BMT UMS dengan dukungan rektorat, para dekan di lingkungan UMS, serta tokoh '
+                'masyarakat, sebelum berganti nama menjadi BMT Amanah Ummah.\n\n'
+                'Pada 5 Oktober 1999, BMT Amanah Ummah resmi berdiri dan diresmikan oleh Firman Sofyan (Direktur '
+                'BMI Cabang Semarang), Prof. Drs. H. Dochak Latief (Rektor UMS), dan Drs. Waston, M.Hum. (Dekan '
+                'FAI UMS sekaligus Presiden Komisaris pertama), dengan modal awal Rp32.500.000,00.'
             ),
             'visi': 'Menjadi Mitra Bisnis yang Profesional, Berintegritas & Bermanfaat bagi Ummat.',
             'misi': (
@@ -97,73 +96,76 @@ class Command(BaseCommand):
         else:
             for key, val in profil_defaults.items():
                 setattr(profil, key, val)
-        attach_asset(profil.gambar_utama, 'hero_bmt_aum.jpg', force=bool(options.get('reset')))
+        attach_asset(profil.gambar_utama, 'hero_bmt_aum.jpg', force=force)
         profil.save()
 
-        # 2. Pengurus — sumber: https://bmtaum.co.id/struktur/ (Periode 2021-2025)
+        # 2. Pengurus — sumber resmi: https://bmtaum.co.id/struktur/ (Bagan Struktur Periode 2026-2030)
         pengurus_data = [
-            ('Faisal Abdul Haris, S.E.', 'Ketua Pengurus', '2021–2025', 1),
-            ('Azhar Alam, S.E., Lc., M.SEI.', 'Sekretaris Pengurus', '2021–2025', 2),
-            ('Dra. Mahasri Shobahiya, M.Ag.', 'Bendahara Pengurus', '2021–2025', 3),
-            ('Prof. Dr. Waston, M.Hum.', 'Ketua Pengawas', '2021–2025', 4),
-            ('Dr. Chusniatun, M.Ag.', 'Anggota I Pengawas', '2021–2025', 5),
-            ('Dr. Syamsudin, S.E., M.M.', 'Anggota II Pengawas', '2021–2025', 6),
-            ('Dr. Syamsul Hidayat, M.Ag.', 'Ketua Dewan Pengawas Syariah', '2021–2025', 7),
-            ('Dr. Imron Rosyadi, M.Ag.', 'Anggota Dewan Pengawas Syariah', '2021–2025', 8),
-            ('Demos Anggara, S.E.', 'Direktur Bisnis', '2021–2025', 9),
-            ('Dewi Silvia Hanna, S.E.', 'Direktur Investasi dan Pelayanan', '2021–2025', 10),
-            ("Bakhtiar Rifa'i, S.Pd.", 'Direktur Pengembangan dan Pengawasan', '2021–2025', 11),
-            ('Fitri Sita Pambudi, S.Pd.', 'Kepala Bagian Administrasi Keuangan', '2021–2025', 12),
-            ('Neny Farida, A.Md.', 'Kepala Bagian Administrasi Umum', '2021–2025', 13),
+            ('Prof. Dr. Waston, M.Hum.', 'Penasihat', '2026–2030', None, 1),
+            ('Faisal Abdul Haris, S.E.', 'Ketua Pengurus', '2026–2030', 'pengurus_faisal.jpg', 2),
+            ('Dr. Azhar Alam, Lc., S.E., M.SEI.', 'Sekretaris Pengurus', '2026–2030', 'pengurus_azhar_alam.jpg', 3),
+            ('Dewi Silvia Hanna, S.E.', 'Bendahara Pengurus', '2026–2030', 'pengurus_dewi_silvia.jpg', 4),
+            ('Dr. Chusniatun, M.Ag.', 'Ketua Pengawas', '2026–2030', 'pengurus_chusniatun.jpg', 5),
+            ('Dr. Mahasri Shobahiya, M.Ag.', 'Anggota Pengawas', '2026–2030', 'pengurus_mahasri.jpg', 6),
+            ('Dr. Muhammad Ali, S.Pd., M.Ag.', 'Anggota Pengawas', '2026–2030', 'pengurus_muhammad_ali.jpg', 7),
+            ('Dr. Imron Rosyadi, M.Ag.', 'Ketua Dewan Pengawas Syariah (DPS)', '2026–2030', 'pengurus_imron_rosyadi.jpg', 8),
+            ('Fauzan Hanif N. A., Lc., M.Sc.', 'Anggota Dewan Pengawas Syariah (DPS)', '2026–2030', 'pengurus_fauzan_hanif.jpg', 9),
+            ('Neny Farida, A.Md.', 'Sekretaris Eksekutif', '2026–2030', None, 10),
+            ('Andi Dwi Saputro, S.S.', 'Internal Audit', '2026–2030', None, 11),
+            ('Bayu Ilyas, S.M.', 'Manajer Divisi Operasional', '2026–2030', 'pengurus_bayu_ilyas.jpg', 12),
+            ("Bakhtiar Rifa'i, S.Pd.", 'Direktur Bisnis', '2026–2030', 'pengurus_bakhtiar.jpg', 13),
         ]
-        for nama, jabatan, periode, urutan in pengurus_data:
-            Pengurus.objects.update_or_create(
+        for nama, jabatan, periode, foto_file, urutan in pengurus_data:
+            pengurus, _ = Pengurus.objects.update_or_create(
                 nama=nama,
                 defaults={'jabatan': jabatan, 'periode': periode, 'urutan': urutan},
             )
+            if foto_file:
+                attach_asset(pengurus.foto, foto_file, force=force)
+                pengurus.save()
 
         # 3. Layanan / Program — sumber: bmtaum.co.id
         layanan_data = [
             (
                 'Simpanan Wadiah & Mudharabah Berhadiah',
-                '8 pilihan produk simpanan syariah: Wadiah, SIM, SMP, IMB, SMS, Simpanan Umrah, Haji Mabrur, dan Qurban.',
+                '8 produk simpanan syariah: Wadiah, SIM, SMP, IMB, SMS, Simpanan Umrah, Haji Mabrur, dan Qurban.',
                 (
-                    'BMT Amanah Ummah menyediakan 8 produk simpanan berbasis syariah untuk membantu anggota '
-                    'merencanakan keuangan secara aman dan nyaman: Simpanan Wadiah, Simpanan Investasi Mudharabah '
-                    '(SIM), Simpanan Mudharabah Plus (SMP), Simpanan Investasi Mudharabah Berjangka (IMB), '
-                    'Simpanan Multiguna Syariah (SMS), Simpanan Umrah, Simpanan Haji Mabrur, dan Simpanan Qurban.\n\n'
-                    'Melalui program Simpanan Berhadiah, BMT Amanah Ummah juga memberikan apresiasi undian berhadiah '
-                    'utama perjalanan ibadah umroh kepada anggota.'
+                    'BMT Amanah Ummah menyediakan 8 pilihan produk simpanan berbasis syariah: Simpanan Wadiah, '
+                    'Simpanan Investasi Mudharabah (SIM), Simpanan Mudharabah Plus (SMP), Simpanan Investasi '
+                    'Mudharabah Berjangka (IMB), Simpanan Multiguna Syariah (SMS), Simpanan Umrah, Simpanan Haji '
+                    'Mabrur, dan Simpanan Qurban.\n\n'
+                    'Melalui program Simpanan Berhadiah, anggota berkesempatan meraih apresiasi undian berhadiah '
+                    'utama perjalanan ibadah umroh dan berbagai hadiah lainnya.'
                 ),
                 'layanan_simpanan.png',
                 1,
             ),
             (
                 'Pembiayaan Modal Usaha',
-                'Fasilitas pembiayaan produktif berbasis akad syariah untuk membantu permodalan pengusaha mikro dan UKM.',
+                'Fasilitas pembiayaan produktif berbasis akad syariah untuk mendukung permodalan pengusaha mikro dan UKM.',
                 (
-                    'Salah satu misi utama BMT Amanah Ummah adalah membangun masyarakat ekonomi produktif yang '
-                    'berpihak kepada pengembangan UKM. Layanan Pembiayaan Modal Usaha hadir bagi pedagang, pelaku '
-                    'usaha mikro, dan anggota yang membutuhkan tambahan modal kerja dengan prinsip syariah dan '
-                    'sistem bagi hasil.'
+                    'Sejalan dengan misi membangun masyarakat ekonomi produktif dan berpihak pada pengembangan UKM, '
+                    'layanan Pembiayaan Modal Usaha BMT Amanah Ummah membantu pedagang dan pelaku usaha mikro '
+                    'memperoleh tambahan modal kerja melalui sistem bagi hasil syariah di 8 jaringan kantor layanan '
+                    '(Kantor Pusat Kartasura serta Cabang Sukoharjo, Weru, Banyudono, Polokarto, Cepogo, Ampel, dan Ngemplak).'
                 ),
                 'layanan_modal_usaha.jpg',
                 2,
             ),
             (
                 'Pembiayaan Rumah dan Tanah',
-                'Layanan pembiayaan kepemilikan rumah dan tanah sesuai prinsip syariah di jaringan kantor BMT AUM.',
+                'Layanan pembiayaan kepemilikan rumah dan tanah sesuai prinsip syariah dengan angsuran tetap.',
                 (
                     'Membantu anggota mewujudkan kepemilikan hunian maupun tanah melalui skema pembiayaan syariah '
-                    'yang transparan. Informasi persyaratan dan pengajuan tersedia di Kantor Pusat Kartasura serta '
-                    '7 kantor cabang (Sukoharjo, Weru, Banyudono, Polokarto, Cepogo, Ampel, dan Ngemplak).'
+                    'yang transparan dan bebas riba. Informasi persyaratan dan pengajuan dapat diakses langsung di '
+                    'Kantor Pusat Kartasura maupun seluruh kantor cabang BMT Amanah Ummah.'
                 ),
                 'layanan_rumah.png',
                 3,
             ),
             (
                 'Pembiayaan Kendaraan Bermotor',
-                'Pembiayaan kepemilikan kendaraan bermotor secara syariah untuk menunjang usaha dan mobilitas keluarga.',
+                'Pembiayaan kepemilikan sepeda motor dan mobil secara syariah untuk menunjang usaha serta keluarga.',
                 (
                     'Layanan Pembiayaan Kendaraan Bermotor BMT Amanah Ummah dirancang bagi anggota yang membutuhkan '
                     'sarana transportasi roda dua maupun roda empat berbasis akad jual beli syariah.'
@@ -172,24 +174,24 @@ class Command(BaseCommand):
                 4,
             ),
             (
-                'Pembiayaan Multiguna & Emas',
-                'Pembiayaan kebutuhan pendidikan, rumah sakit, elektronik/rumah tangga, laptop, serta emas dan perhiasan.',
+                'Pembiayaan Emas & Multiguna Syariah',
+                'Cicil Emas Antam/perhiasan serta pembiayaan multiguna untuk pendidikan, rumah sakit, dan elektronik.',
                 (
-                    'BMT Amanah Ummah melayani Pembiayaan Multiguna (untuk biaya pendidikan, biaya rumah sakit, '
-                    'perangkat elektronik, laptop, dan kebutuhan rumah tangga) serta Pembiayaan Emas dan Perhiasan '
-                    'sesuai ketentuan syariah.'
+                    'BMT Amanah Ummah melayani Pembiayaan Emas dan Perhiasan (program Cicil Emas sebagai solusi '
+                    'investasi syariah) serta Pembiayaan Multiguna untuk kebutuhan biaya pendidikan, rumah sakit, '
+                    'perangkat elektronik, dan perlengkapan rumah tangga.'
                 ),
-                'layanan_laptop.png',
+                'layanan_emas.png',
                 5,
             ),
             (
                 'Program Baitul Maal & ZIS',
-                'Pengelolaan Zakat, Infak, Sedekah (ZIS), layanan ambulans gratis, bakti sosial kesehatan, dan dakwah.',
+                'Pengelolaan Zakat, Infak, Sedekah (ZIS), ambulans gratis Solo Raya, bakti sosial, dan dakwah.',
                 (
-                    'Selain fungsi komersial (Tamwil), BMT Amanah Ummah menjalankan kegiatan sosial melalui Baitul '
+                    'Selain fungsi bisnis (Tamwil), BMT Amanah Ummah menjalankan kegiatan sosial melalui Baitul '
                     'Maal, meliputi penghimpunan dan penyaluran ZIS, layanan ambulans gratis untuk masyarakat Solo '
                     'Raya, bakti sosial cek kesehatan gratis, program Hapus Tato Sederek Hijrah, serta santunan '
-                    'Ramadhan dan pendidikan.'
+                    'Ramadhan dan dakwah pendidikan.'
                 ),
                 None,
                 6,
@@ -205,7 +207,7 @@ class Command(BaseCommand):
                 },
             )
             if asset_file:
-                attach_asset(layanan.gambar, asset_file, force=bool(options.get('reset')))
+                attach_asset(layanan.gambar, asset_file, force=force)
                 layanan.save()
 
         # 4. Berita (9 artikel riil dari arsip resmi bmtaum.co.id/wp-json/wp/v2/posts)
@@ -268,7 +270,7 @@ class Command(BaseCommand):
                 ),
                 datetime(2023, 5, 16, 14, 44, tzinfo=tz),
                 Berita.Status.TERBIT,
-                'berita_bazar_uin.jpg',
+                None,
             ),
             (
                 'Pengumuman Libur Pelayanan Idul Fitri 1444 H',
@@ -346,7 +348,7 @@ class Command(BaseCommand):
                 },
             )
             if asset_file:
-                attach_asset(berita.gambar_sampul, asset_file, force=bool(options.get('reset')))
+                attach_asset(berita.gambar_sampul, asset_file, force=force)
                 berita.save()
 
         # 5. Agenda (100% kegiatan riil yang tercatat tanggal & tempatnya di bmtaum.co.id)
@@ -411,4 +413,4 @@ class Command(BaseCommand):
                 defaults={'url': url, 'urutan': urutan},
             )
 
-        self.stdout.write(self.style.SUCCESS('Seed data terverifikasi BMT Amanah Ummah selesai!'))
+        self.stdout.write(self.style.SUCCESS('Seed data terverifikasi BMT Amanah Ummah (2026–2030) selesai!'))
