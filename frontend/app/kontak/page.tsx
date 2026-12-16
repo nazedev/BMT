@@ -7,65 +7,103 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Hubungi Kami",
-  description: "Alamat kantor pusat, jam layanan, dan formulir kontak resmi BMT Amanah Ummah.",
+  description: "Alamat kantor pusat, jaringan 7 cabang, dan formulir kontak resmi BMT Amanah Ummah.",
 };
+
+const KANTOR_CABANG = [
+  { nama: "Cabang Sukoharjo", telp: "(0271) 593351", lokasi: "Johosari, Joho, Sukoharjo" },
+  { nama: "Cabang Weru", telp: "(0273) 5331301", lokasi: "Jl. Raya Jatingarang, Weru, Sukoharjo" },
+  { nama: "Cabang Polokarto", telp: "(0271) 610052", lokasi: "Jatisobo, Polokarto, Sukoharjo" },
+  { nama: "Cabang Banyudono", telp: "(0276) 3280437", lokasi: "Ketaon, Banyudono, Boyolali" },
+  { nama: "Cabang Ngemplak", telp: "(0271) 722510", lokasi: "Sawahan, Ngemplak, Boyolali" },
+  { nama: "Cabang Cepogo", telp: "(0276) 3281664", lokasi: "Sukabumi, Cepogo, Boyolali" },
+  { nama: "Cabang Ampel", telp: "(0276) 3289191", lokasi: "Jl. Boyolali–Ampel, Boyolali" },
+];
 
 export default async function KontakPage() {
   const profilRes = await getProfil();
   const profil = profilRes.data;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div>
-        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-          Layanan Anggota &amp; Masyarakat
-        </span>
-        <h1 className="mt-1 text-3xl font-extrabold text-slate-900">Hubungi Kami</h1>
-        <p className="mt-2 text-base text-slate-600">
-          Kirimkan pertanyaan, saran, atau permohonan informasi layanan BMT Amanah Ummah.
-        </p>
-      </div>
-
-      <div className="mt-8 grid gap-8 lg:grid-cols-5">
-        <div className="space-y-6 lg:col-span-2">
-          {profilRes.error ? (
-            <ErrorAlert message={profilRes.error} />
-          ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-bold text-slate-900">Informasi Kantor Pusat</h2>
-              <dl className="mt-4 space-y-4 text-sm">
-                <div>
-                  <dt className="font-semibold text-slate-700">Alamat</dt>
-                  <dd className="mt-1 text-slate-600">
-                    {profil?.alamat ||
-                      "Jl. Slamet Riyadi No. 292, Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah"}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">Telepon</dt>
-                  <dd className="mt-1 text-slate-600">{profil?.telepon || "(0271) 744063"}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">Email</dt>
-                  <dd className="mt-1 text-slate-600">{profil?.email || "recruitment@bmtaum.co.id"}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold text-slate-700">Jam Layanan</dt>
-                  <dd className="mt-1 text-slate-600">
-                    {profil?.jam_layanan || "Belum tersedia (hubungi kantor layanan untuk informasi jam operasional)"}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          )}
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-3">
-          <h2 className="text-lg font-bold text-slate-900">Formulir Kontak</h2>
-          <p className="mt-1 mb-5 text-sm text-slate-600">
-            Isi formulir di bawah ini untuk mengirim pesan langsung ke pengurus.
+    <div>
+      <section className="border-b border-stone-200 bg-white">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
+            Layanan Anggota &amp; Masyarakat
+          </span>
+          <h1 className="mt-1.5 text-3xl font-extrabold tracking-tight text-[#072E29] sm:text-4xl">
+            Hubungi Kami
+          </h1>
+          <p className="mt-2 max-w-2xl text-base text-slate-700">
+            Informasi kontak Kantor Pusat, jaringan kantor cabang, dan formulir pesan resmi.
           </p>
-          <KontakForm />
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-6 lg:col-span-5">
+            {profilRes.error ? (
+              <ErrorAlert message={profilRes.error} />
+            ) : (
+              <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
+                <h2 className="text-lg font-extrabold text-[#072E29]">Kantor Pusat Kartasura</h2>
+                <dl className="mt-4 space-y-4 text-sm">
+                  <div>
+                    <dt className="font-bold text-slate-900">Alamat</dt>
+                    <dd className="mt-1 text-slate-700">
+                      {profil?.alamat ||
+                        "Jl. Slamet Riyadi No. 292, Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-slate-900">Telepon Resmi</dt>
+                    <dd className="mt-1 font-semibold text-[#0C4A42]">
+                      {profil?.telepon || "(0271) 744063"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-slate-900">Email Publikasi Resmi</dt>
+                    <dd className="mt-1 break-all text-slate-700">
+                      {profil?.email || "recruitment@bmtaum.co.id"}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="font-bold text-slate-900">Jam Layanan</dt>
+                    <dd className="mt-1 text-slate-700">
+                      {profil?.jam_layanan ||
+                        "Belum tersedia secara eksplisit di situs resmi (hubungi kantor layanan terdekat)."}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            )}
+
+            <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
+              <h2 className="text-base font-extrabold text-[#072E29]">
+                Jaringan 7 Kantor Cabang (bmtaum.co.id)
+              </h2>
+              <ul className="mt-4 divide-y divide-stone-100 text-xs sm:text-sm">
+                {KANTOR_CABANG.map((cab) => (
+                  <li key={cab.nama} className="py-2.5 first:pt-0 last:pb-0">
+                    <div className="flex flex-wrap items-baseline justify-between gap-1">
+                      <span className="font-bold text-slate-900">{cab.nama}</span>
+                      <span className="font-semibold text-[#0C4A42]">{cab.telp}</span>
+                    </div>
+                    <p className="mt-0.5 text-slate-600">{cab.lokasi}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-7 lg:col-span-7">
+            <h2 className="text-xl font-extrabold text-[#072E29]">Kirim Pesan Langsung</h2>
+            <p className="mt-1 mb-6 text-sm text-slate-600">
+              Pesan Anda akan diteruskan langsung ke dashboard pengurus BMT Amanah Ummah.
+            </p>
+            <KontakForm />
+          </div>
         </div>
       </div>
     </div>

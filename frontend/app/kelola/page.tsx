@@ -17,7 +17,6 @@ export default function KelolaPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  // Form Berita state
   const [editingId, setEditingId] = useState<number | null>(null);
   const [judul, setJudul] = useState("");
   const [ringkasan, setRingkasan] = useState("");
@@ -43,7 +42,6 @@ export default function KelolaPage() {
         setErrorMsg("Akun Anda tidak memiliki hak akses staf.");
         return;
       }
-
       if (!beritaRes.ok || !pesanRes.ok) {
         setErrorMsg("Gagal memuat data dashboard dari API.");
         return;
@@ -98,6 +96,7 @@ export default function KelolaPage() {
     setIsi(item.isi);
     setStatusTerbit(item.status_terbit);
     setGambarFile(null);
+    setFileInputKey((k) => k + 1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -216,288 +215,392 @@ export default function KelolaPage() {
 
   if (checkingAuth) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-16 text-center text-sm text-slate-600 sm:px-6">
-        Memeriksa sesi login...
+      <div className="mx-auto max-w-6xl px-4 py-16 text-center text-sm font-medium text-slate-700 sm:px-6">
+        Memeriksa sesi login pengurus...
       </div>
     );
   }
 
   const unreadCount = pesanList.filter((p) => !p.sudah_dibaca).length;
+  const draftCount = beritaList.filter((b) => b.status_terbit === "draf").length;
+
+  const inputClass =
+    "mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-6">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-            Dashboard Pengurus
-          </span>
-          <h1 className="mt-1 text-3xl font-extrabold text-slate-900">
-            Kelola Berita &amp; Pesan Masuk
-          </h1>
-        </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-100"
-        >
-          Keluar
-        </button>
-      </div>
-
-      {statusMsg && (
-        <div
-          role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800"
-        >
-          {statusMsg}
-        </div>
-      )}
-
-      {errorMsg && (
-        <div
-          role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-        >
-          {errorMsg}
-        </div>
-      )}
-
-      {/* Form Tambah / Ubah Berita */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900">
-            {editingId ? "Ubah Berita" : "Tambah Berita Baru"}
-          </h2>
-          {editingId && (
-            <button
-              type="button"
-              onClick={resetForm}
-              className="text-sm font-semibold text-slate-600 hover:underline"
-            >
-              Batal Ubah
-            </button>
-          )}
-        </div>
-
-        <form onSubmit={handleSaveBerita} className="mt-5 grid gap-4 md:grid-cols-2">
-          <div className="md:col-span-2">
-            <label htmlFor="judul" className="block text-sm font-semibold text-slate-800">
-              Judul Berita
-            </label>
-            <input
-              id="judul"
-              type="text"
-              value={judul}
-              onChange={(e) => setJudul(e.target.value)}
-              required
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label htmlFor="ringkasan" className="block text-sm font-semibold text-slate-800">
-              Ringkasan Singkat
-            </label>
-            <input
-              id="ringkasan"
-              type="text"
-              value={ringkasan}
-              onChange={(e) => setRingkasan(e.target.value)}
-              required
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <label htmlFor="isi" className="block text-sm font-semibold text-slate-800">
-              Isi Berita Lengkap
-            </label>
-            <textarea
-              id="isi"
-              rows={5}
-              value={isi}
-              onChange={(e) => setIsi(e.target.value)}
-              required
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-            />
-          </div>
-
+    <div>
+      {/* Header Dashboard */}
+      <section className="border-b border-stone-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
           <div>
-            <label htmlFor="status_terbit" className="block text-sm font-semibold text-slate-800">
-              Status Terbit
-            </label>
-            <select
-              id="status_terbit"
-              value={statusTerbit}
-              onChange={(e) => setStatusTerbit(e.target.value as "draf" | "terbit")}
-              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
-            >
-              <option value="terbit">Terbit (Publik)</option>
-              <option value="draf">Draf (Internal)</option>
-            </select>
+            <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
+              Dashboard Pengurus Staf
+            </span>
+            <h1 className="mt-1 text-2xl font-extrabold text-[#072E29] sm:text-3xl">
+              Kelola Berita &amp; Pesan Masuk
+            </h1>
           </div>
-
-          <div>
-            <label htmlFor="gambar_sampul" className="block text-sm font-semibold text-slate-800">
-              Gambar Sampul (Opsional, maks 4 MB)
-            </label>
-            <input
-              key={fileInputKey}
-              id="gambar_sampul"
-              type="file"
-              accept="image/*"
-              onChange={(e) => setGambarFile(e.target.files?.[0] || null)}
-              className="mt-1.5 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-emerald-800 hover:file:bg-emerald-100"
-            />
-          </div>
-
-          <div className="md:col-span-2">
-            <button
-              type="submit"
-              disabled={savingBerita}
-              className="rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
-            >
-              {savingBerita ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan Berita"}
-            </button>
-          </div>
-        </form>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-800 transition hover:bg-red-100"
+          >
+            Keluar (Logout)
+          </button>
+        </div>
       </section>
 
-      {/* Tabel Berita */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-xl font-bold text-slate-900">
-          Daftar Berita ({beritaList.length})
-        </h2>
-        {loadingData ? (
-          <p className="mt-4 text-sm text-slate-500">Memuat daftar berita...</p>
-        ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-xs uppercase text-slate-500">
-                  <th className="py-3 pr-4">Sampul</th>
-                  <th className="py-3 pr-4">Judul</th>
-                  <th className="py-3 pr-4">Status</th>
-                  <th className="py-3 pr-4">Tanggal Terbit</th>
-                  <th className="py-3 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
+      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
+        {/* Ringkasan Statistik Dashboard */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Total Berita
+            </p>
+            <p className="mt-1 text-2xl font-extrabold text-[#0C4A42]">{beritaList.length}</p>
+          </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Berita Draf
+            </p>
+            <p className="mt-1 text-2xl font-extrabold text-amber-700">{draftCount}</p>
+          </div>
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+              Pesan Belum Dibaca
+            </p>
+            <p className="mt-1 text-2xl font-extrabold text-[#072E29]">{unreadCount}</p>
+          </div>
+        </div>
+
+        {statusMsg && (
+          <div
+            role="status"
+            className="rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
+          >
+            {statusMsg}
+          </div>
+        )}
+
+        {errorMsg && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
+          >
+            {errorMsg}
+          </div>
+        )}
+
+        {/* Form Tambah / Ubah Berita */}
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold text-[#072E29]">
+              {editingId ? "Ubah Berita" : "Tambah Berita Baru"}
+            </h2>
+            {editingId && (
+              <button
+                type="button"
+                onClick={resetForm}
+                className="rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-stone-200"
+              >
+                Batal Ubah
+              </button>
+            )}
+          </div>
+
+          <form onSubmit={handleSaveBerita} className="mt-5 grid gap-4 md:grid-cols-2">
+            <div className="md:col-span-2">
+              <label htmlFor="judul" className="block text-sm font-bold text-slate-900">
+                Judul Berita
+              </label>
+              <input
+                id="judul"
+                type="text"
+                value={judul}
+                onChange={(e) => setJudul(e.target.value)}
+                placeholder="Masukkan judul berita"
+                required
+                className={inputClass}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="ringkasan" className="block text-sm font-bold text-slate-900">
+                Ringkasan Singkat
+              </label>
+              <input
+                id="ringkasan"
+                type="text"
+                value={ringkasan}
+                onChange={(e) => setRingkasan(e.target.value)}
+                placeholder="Ringkasan 1–2 kalimat untuk tampilan kartu"
+                required
+                className={inputClass}
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <label htmlFor="isi" className="block text-sm font-bold text-slate-900">
+                Isi Berita Lengkap
+              </label>
+              <textarea
+                id="isi"
+                rows={5}
+                value={isi}
+                onChange={(e) => setIsi(e.target.value)}
+                placeholder="Tuliskan isi berita lengkap..."
+                required
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="status_terbit" className="block text-sm font-bold text-slate-900">
+                Status Terbit
+              </label>
+              <select
+                id="status_terbit"
+                value={statusTerbit}
+                onChange={(e) => setStatusTerbit(e.target.value as "draf" | "terbit")}
+                className={inputClass}
+              >
+                <option value="terbit">Terbit (Publik)</option>
+                <option value="draf">Draf (Internal)</option>
+              </select>
+            </div>
+
+            <div>
+              <label htmlFor="gambar_sampul" className="block text-sm font-bold text-slate-900">
+                Gambar Sampul (Opsional, maks 4 MB)
+              </label>
+              <input
+                key={fileInputKey}
+                id="gambar_sampul"
+                type="file"
+                accept="image/*"
+                onChange={(e) => setGambarFile(e.target.files?.[0] || null)}
+                className="mt-1.5 block w-full rounded-xl border border-stone-300 bg-white p-1.5 text-sm text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-teal-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-[#0C4A42] hover:file:bg-teal-100"
+              />
+            </div>
+
+            <div className="md:col-span-2">
+              <button
+                type="submit"
+                disabled={savingBerita}
+                className="rounded-xl bg-[#0C4A42] px-6 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
+              >
+                {savingBerita ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan Berita"}
+              </button>
+            </div>
+          </form>
+        </section>
+
+        {/* Daftar Berita (Responsive: Cards di HP, Table di Desktop) */}
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
+          <h2 className="text-xl font-extrabold text-[#072E29]">
+            Daftar Berita ({beritaList.length})
+          </h2>
+
+          {loadingData ? (
+            <p className="mt-4 text-sm text-slate-600">Memuat daftar berita...</p>
+          ) : beritaList.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-600">Belum ada berita tersimpan.</p>
+          ) : (
+            <>
+              {/* Mobile Cards */}
+              <div className="mt-4 space-y-3 md:hidden">
                 {beritaList.map((item) => {
                   const thumb = normalizeMediaUrl(item.gambar_sampul);
                   return (
-                    <tr key={item.id}>
-                      <td className="py-3 pr-4">
+                    <div
+                      key={item.id}
+                      className="rounded-xl border border-stone-200 bg-stone-50/50 p-4"
+                    >
+                      <div className="flex items-start gap-3">
                         {thumb ? (
                           <img
                             src={thumb}
                             alt={item.judul}
-                            className="h-12 w-16 rounded object-cover"
+                            className="h-14 w-20 shrink-0 rounded-lg object-cover object-top"
                           />
                         ) : (
-                          <span className="text-xs text-slate-400">Tanpa foto</span>
+                          <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-stone-200 text-[10px] font-semibold text-slate-600">
+                            Tanpa foto
+                          </div>
                         )}
-                      </td>
-                      <td className="py-3 pr-4 font-semibold text-slate-900">{item.judul}</td>
-                      <td className="py-3 pr-4">
-                        <span
-                          className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                            item.status_terbit === "terbit"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-amber-100 text-amber-800"
-                          }`}
-                        >
-                          {item.status_terbit === "terbit" ? "Terbit" : "Draf"}
-                        </span>
-                      </td>
-                      <td className="py-3 pr-4 text-slate-600">
-                        {formatTanggalIndonesia(item.tanggal_terbit)}
-                      </td>
-                      <td className="py-3 text-right space-x-2">
+                        <div className="min-w-0 flex-1">
+                          <span
+                            className={`inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                              item.status_terbit === "terbit"
+                                ? "bg-teal-100 text-[#072E29]"
+                                : "bg-amber-100 text-amber-900"
+                            }`}
+                          >
+                            {item.status_terbit === "terbit" ? "Terbit" : "Draf"}
+                          </span>
+                          <h3 className="mt-1 break-words text-sm font-bold text-slate-900">
+                            {item.judul}
+                          </h3>
+                          <p className="mt-0.5 text-xs text-slate-600">
+                            {formatTanggalIndonesia(item.tanggal_terbit)}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="mt-3 flex gap-2">
                         <button
                           type="button"
                           onClick={() => startEdit(item)}
-                          className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                          className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
                         >
                           Ubah
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteBerita(item.id, item.judul)}
-                          className="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-red-50"
+                          className="flex-1 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100"
                         >
                           Hapus
                         </button>
-                      </td>
-                    </tr>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
-
-      {/* Daftar Pesan Masuk */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900">
-            Pesan Masuk ({pesanList.length})
-          </h2>
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
-            {unreadCount} Belum Dibaca
-          </span>
-        </div>
-
-        {loadingData ? (
-          <p className="mt-4 text-sm text-slate-500">Memuat pesan masuk...</p>
-        ) : pesanList.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-500">Belum ada pesan masuk.</p>
-        ) : (
-          <div className="mt-4 space-y-3">
-            {pesanList.map((msg) => (
-              <div
-                key={msg.id}
-                className={`rounded-xl border p-4 ${
-                  msg.sudah_dibaca
-                    ? "border-slate-200 bg-slate-50/70"
-                    : "border-emerald-300 bg-emerald-50/50"
-                }`}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
-                          msg.sudah_dibaca
-                            ? "bg-slate-200 text-slate-700"
-                            : "bg-emerald-700 text-white"
-                        }`}
-                      >
-                        {msg.sudah_dibaca ? "Sudah Dibaca" : "Belum Dibaca"}
-                      </span>
-                      <h3 className="text-sm font-bold text-slate-900">{msg.subjek}</h3>
-                    </div>
-                    <p className="mt-1 text-xs text-slate-600">
-                      Dari: <strong>{msg.nama}</strong> ({msg.email}) ·{" "}
-                      {formatTanggalIndonesia(msg.waktu_kirim, true)} WIB
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => handleTandaiDibaca(msg.id, msg.sudah_dibaca)}
-                    className="rounded-lg border border-emerald-700 px-3 py-1.5 text-xs font-semibold text-emerald-800 hover:bg-emerald-100"
-                  >
-                    {msg.sudah_dibaca ? "Tandai Belum Dibaca" : "Tandai Sudah Dibaca"}
-                  </button>
-                </div>
-                <p className="mt-3 whitespace-pre-line text-sm text-slate-700">{msg.pesan}</p>
               </div>
-            ))}
+
+              {/* Desktop Table */}
+              <div className="mt-4 hidden overflow-x-auto md:block">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-stone-200 text-xs font-bold uppercase text-slate-600">
+                      <th className="py-3 pr-4">Sampul</th>
+                      <th className="py-3 pr-4">Judul</th>
+                      <th className="py-3 pr-4">Status</th>
+                      <th className="py-3 pr-4">Tanggal Terbit</th>
+                      <th className="py-3 text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100">
+                    {beritaList.map((item) => {
+                      const thumb = normalizeMediaUrl(item.gambar_sampul);
+                      return (
+                        <tr key={item.id}>
+                          <td className="py-3 pr-4">
+                            {thumb ? (
+                              <img
+                                src={thumb}
+                                alt={item.judul}
+                                className="h-12 w-16 rounded-lg object-cover object-top"
+                              />
+                            ) : (
+                              <span className="text-xs font-medium text-slate-500">Tanpa foto</span>
+                            )}
+                          </td>
+                          <td className="py-3 pr-4 font-bold text-slate-900">{item.judul}</td>
+                          <td className="py-3 pr-4">
+                            <span
+                              className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                                item.status_terbit === "terbit"
+                                  ? "bg-teal-100 text-[#072E29]"
+                                  : "bg-amber-100 text-amber-900"
+                              }`}
+                            >
+                              {item.status_terbit === "terbit" ? "Terbit" : "Draf"}
+                            </span>
+                          </td>
+                          <td className="py-3 pr-4 text-slate-700">
+                            {formatTanggalIndonesia(item.tanggal_terbit)}
+                          </td>
+                          <td className="py-3 text-right whitespace-nowrap space-x-2">
+                            <button
+                              type="button"
+                              onClick={() => startEdit(item)}
+                              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
+                            >
+                              Ubah
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteBerita(item.id, item.judul)}
+                              className="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100"
+                            >
+                              Hapus
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </section>
+
+        {/* Daftar Pesan Masuk */}
+        <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-xl font-extrabold text-[#072E29]">
+              Pesan Masuk ({pesanList.length})
+            </h2>
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+              {unreadCount} Belum Dibaca
+            </span>
           </div>
-        )}
-      </section>
+
+          {loadingData ? (
+            <p className="mt-4 text-sm text-slate-600">Memuat pesan masuk...</p>
+          ) : pesanList.length === 0 ? (
+            <p className="mt-4 text-sm text-slate-600">Belum ada pesan masuk.</p>
+          ) : (
+            <div className="mt-4 space-y-3">
+              {pesanList.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`rounded-xl border p-4 ${
+                    msg.sudah_dibaca
+                      ? "border-stone-200 bg-stone-50"
+                      : "border-teal-700/35 bg-teal-50/50"
+                  }`}
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                            msg.sudah_dibaca
+                              ? "bg-stone-200 text-slate-800"
+                              : "bg-[#0C4A42] text-white"
+                          }`}
+                        >
+                          {msg.sudah_dibaca ? "Sudah Dibaca" : "Belum Dibaca"}
+                        </span>
+                        <h3 className="break-words text-sm font-bold text-slate-900">
+                          {msg.subjek}
+                        </h3>
+                      </div>
+                      <p className="mt-1 break-words text-xs text-slate-700">
+                        Dari: <strong className="text-slate-900">{msg.nama}</strong> ({msg.email}) ·{" "}
+                        {formatTanggalIndonesia(msg.waktu_kirim, true)} WIB
+                      </p>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => handleTandaiDibaca(msg.id, msg.sudah_dibaca)}
+                      className="shrink-0 rounded-lg border-2 border-[#0C4A42] bg-white px-3 py-1.5 text-xs font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white"
+                    >
+                      {msg.sudah_dibaca ? "Tandai Belum Dibaca" : "Tandai Sudah Dibaca"}
+                    </button>
+                  </div>
+                  <p className="mt-3 whitespace-pre-line break-words text-sm text-slate-800">
+                    {msg.pesan}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

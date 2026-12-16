@@ -40,7 +40,9 @@ export default function KontakForm() {
         setEmail("");
         setSubjek("");
         setPesan("");
-        setSuccessMsg("Terima kasih, pesan Anda telah terkirim dan akan segera kami tindak lanjuti.");
+        setSuccessMsg(
+          "Terima kasih, pesan Anda telah terkirim dan akan segera kami tindak lanjuti."
+        );
         return;
       }
 
@@ -50,7 +52,9 @@ export default function KontakForm() {
       } else if (res.status === 429) {
         setGeneralError("Terlalu banyak percobaan pengiriman pesan. Silakan coba lagi nanti.");
       } else {
-        setGeneralError(data?.detail || "Gagal mengirim pesan. Silakan periksa kembali isian Anda.");
+        setGeneralError(
+          data?.detail || "Gagal mengirim pesan. Silakan periksa kembali isian Anda."
+        );
       }
     } catch {
       setGeneralError("Tidak dapat terhubung ke server API. Coba beberapa saat lagi.");
@@ -59,12 +63,15 @@ export default function KontakForm() {
     }
   }
 
+  const inputClass =
+    "mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20";
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {successMsg && (
         <div
           role="status"
-          className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-800"
+          className="rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
         >
           {successMsg}
         </div>
@@ -73,14 +80,14 @@ export default function KontakForm() {
       {generalError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
         >
           {generalError}
         </div>
       )}
 
       <div>
-        <label htmlFor="nama" className="block text-sm font-semibold text-slate-800">
+        <label htmlFor="nama" className="block text-sm font-bold text-slate-900">
           Nama Lengkap
         </label>
         <input
@@ -88,17 +95,17 @@ export default function KontakForm() {
           type="text"
           value={nama}
           onChange={(e) => setNama(e.target.value)}
-          placeholder="Masukkan nama Anda"
+          placeholder="Masukkan nama lengkap Anda"
           required
-          className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+          className={inputClass}
         />
         {getFieldError("nama") && (
-          <p className="mt-1 text-xs font-medium text-red-600">{getFieldError("nama")}</p>
+          <p className="mt-1 text-xs font-semibold text-red-700">{getFieldError("nama")}</p>
         )}
       </div>
 
       <div>
-        <label htmlFor="email" className="block text-sm font-semibold text-slate-800">
+        <label htmlFor="email" className="block text-sm font-bold text-slate-900">
           Alamat Email
         </label>
         <input
@@ -108,15 +115,15 @@ export default function KontakForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@email.com"
           required
-          className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+          className={inputClass}
         />
         {getFieldError("email") && (
-          <p className="mt-1 text-xs font-medium text-red-600">{getFieldError("email")}</p>
+          <p className="mt-1 text-xs font-semibold text-red-700">{getFieldError("email")}</p>
         )}
       </div>
 
       <div>
-        <label htmlFor="subjek" className="block text-sm font-semibold text-slate-800">
+        <label htmlFor="subjek" className="block text-sm font-bold text-slate-900">
           Subjek
         </label>
         <input
@@ -126,15 +133,15 @@ export default function KontakForm() {
           onChange={(e) => setSubjek(e.target.value)}
           placeholder="Contoh: Informasi Simpanan / Pembiayaan"
           required
-          className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+          className={inputClass}
         />
         {getFieldError("subjek") && (
-          <p className="mt-1 text-xs font-medium text-red-600">{getFieldError("subjek")}</p>
+          <p className="mt-1 text-xs font-semibold text-red-700">{getFieldError("subjek")}</p>
         )}
       </div>
 
       <div>
-        <label htmlFor="pesan" className="block text-sm font-semibold text-slate-800">
+        <label htmlFor="pesan" className="block text-sm font-bold text-slate-900">
           Pesan (minimal 20 karakter)
         </label>
         <textarea
@@ -144,17 +151,17 @@ export default function KontakForm() {
           onChange={(e) => setPesan(e.target.value)}
           placeholder="Tuliskan pertanyaan atau pesan Anda secara lengkap..."
           required
-          className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+          className={inputClass}
         />
         {getFieldError("pesan") && (
-          <p className="mt-1 text-xs font-medium text-red-600">{getFieldError("pesan")}</p>
+          <p className="mt-1 text-xs font-semibold text-red-700">{getFieldError("pesan")}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+        className="w-full rounded-xl bg-[#0C4A42] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
       >
         {submitting ? "Mengirim Pesan..." : "Kirim Pesan"}
       </button>

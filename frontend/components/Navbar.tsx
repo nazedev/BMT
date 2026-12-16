@@ -13,7 +13,13 @@ const NAV_ITEMS = [
   { href: "/kontak", label: "Kontak" },
 ];
 
-export default function Navbar({ namaSingkat }: { namaSingkat: string }) {
+export default function Navbar({
+  namaSingkat,
+  telepon,
+}: {
+  namaSingkat: string;
+  telepon?: string;
+}) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -23,94 +29,122 @@ export default function Navbar({ namaSingkat }: { namaSingkat: string }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-emerald-900/10 bg-white/95 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur-md">
+      {/* Top Muhammadiyah & BMT Utility Strip */}
+      <div className="bg-[#072E29] text-stone-100">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs sm:px-6">
+          <div className="flex items-center gap-2 font-medium">
+            <span className="inline-block h-2 w-2 rounded-full bg-amber-400" aria-hidden="true" />
+            <span>KSPPS BMT Amanah Ummah · Amal Usaha Ekonomi Syariah Sejak 1999</span>
+          </div>
+          <div className="hidden items-center gap-4 text-teal-100 sm:flex">
+            <span>Kartasura, Sukoharjo</span>
+            <span aria-hidden="true">·</span>
+            <span className="font-semibold text-white">Telp: {telepon || "(0271) 744063"}</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navigation Bar */}
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3 text-emerald-950 transition hover:opacity-90"
+          className="flex min-w-0 items-center gap-3 transition hover:opacity-90"
         >
-          <img
-            src="/images/muhammadiyah_logo.svg"
-            alt="Logo Muhammadiyah"
-            className="h-10 w-10 shrink-0 object-contain"
-          />
-          <div>
-            <span className="block text-base font-bold tracking-tight text-emerald-900 sm:text-lg">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-teal-900/15 bg-teal-50/70 p-1.5">
+            <img
+              src="/images/muhammadiyah_logo.svg"
+              alt="Logo Muhammadiyah"
+              className="h-full w-full object-contain"
+            />
+          </div>
+          <div className="min-w-0">
+            <span className="block truncate text-base font-extrabold tracking-tight text-[#072E29] sm:text-lg">
               {namaSingkat || "BMT AUM"}
             </span>
-            <span className="block text-xs text-slate-500">
-              Baitul Maal wat Tamwil Amanah Ummah
+            <span className="block truncate text-xs font-medium text-slate-600">
+              BMT Amanah Ummah · Syariah
             </span>
           </div>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
-                isActive(item.href)
-                  ? "bg-emerald-50 text-emerald-800"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-emerald-900"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Navigasi utama" className="hidden items-center gap-1 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                  active
+                    ? "bg-[#0C4A42] text-white shadow-sm"
+                    : "text-slate-700 hover:bg-stone-100 hover:text-[#072E29]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <Link
             href="/kelola"
-            className="ml-2 rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
+            className="ml-2 inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C4A42] px-4 py-1.5 text-sm font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white"
           >
-            Kelola
+            <span>Portal Pengurus</span>
           </Link>
         </nav>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile/Tablet Menu Button */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
-          aria-label="Buka menu navigasi"
+          aria-label="Buka atau tutup menu navigasi"
           aria-expanded={menuOpen}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-100 md:hidden"
+          className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white p-2.5 text-slate-800 hover:bg-stone-100 lg:hidden"
         >
           {menuOpen ? (
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           )}
         </button>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile/Tablet Drawer */}
       {menuOpen && (
-        <nav className="border-t border-slate-100 bg-white px-4 py-3 md:hidden">
-          <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className={`rounded-lg px-3 py-2 text-sm font-medium ${
-                  isActive(item.href)
-                    ? "bg-emerald-50 text-emerald-800"
-                    : "text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <nav
+          aria-label="Navigasi mobile"
+          className="border-t border-stone-200 bg-white px-4 py-4 shadow-lg lg:hidden"
+        >
+          <div className="flex flex-col gap-1.5">
+            {NAV_ITEMS.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                    active
+                      ? "bg-[#0C4A42] text-white"
+                      : "text-slate-800 hover:bg-stone-100"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div className="my-1 border-t border-stone-200" />
             <Link
               href="/kelola"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 rounded-lg bg-emerald-700 px-3 py-2 text-center text-sm font-semibold text-white hover:bg-emerald-800"
+              className="rounded-xl bg-amber-700 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-800"
             >
-              Dashboard Pengurus
+              Portal Pengurus (/kelola)
             </Link>
           </div>
         </nav>

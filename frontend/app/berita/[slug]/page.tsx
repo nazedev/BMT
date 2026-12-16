@@ -54,55 +54,58 @@ export default async function BeritaDetailPage({
   const imgUrl = normalizeMediaUrl(berita.gambar_sampul);
   const lainnya = (listRes.data?.results || [])
     .filter((item) => item.slug !== berita.slug)
-    .slice(0, 3);
+    .slice(0, 4);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Link
         href="/berita"
-        className="text-sm font-semibold text-emerald-700 hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
       >
-        ← Kembali ke Daftar Berita
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Indeks Berita</span>
       </Link>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-3">
-        <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:col-span-2">
+      <div className="mt-6 grid gap-8 lg:grid-cols-12">
+        <article className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs lg:col-span-8">
           {imgUrl && (
-            <img
-              src={imgUrl}
-              alt={berita.judul}
-              className="max-h-96 w-full object-cover"
-            />
+            <div className="aspect-[16/10] w-full overflow-hidden border-b border-stone-100 bg-stone-100">
+              <img
+                src={imgUrl}
+                alt={berita.judul}
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
           )}
           <div className="p-6 sm:p-8">
-            <time className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+            <time className="text-xs font-bold uppercase tracking-wider text-amber-700">
               {formatTanggalIndonesia(berita.tanggal_terbit, true)} WIB
             </time>
-            <h1 className="mt-2 text-2xl font-extrabold leading-snug text-slate-900 sm:text-3xl">
+            <h1 className="mt-2 text-2xl font-extrabold leading-snug text-[#072E29] sm:text-3xl">
               {berita.judul}
             </h1>
-            <p className="mt-3 text-base font-medium text-slate-600">{berita.ringkasan}</p>
-            <hr className="my-6 border-slate-200" />
+            <p className="mt-3 text-base font-semibold text-slate-700">{berita.ringkasan}</p>
+            <hr className="my-6 border-stone-200" />
             <div className="whitespace-pre-line text-sm leading-relaxed text-slate-800 sm:text-base">
               {berita.isi}
             </div>
           </div>
         </article>
 
-        <aside className="space-y-4">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h2 className="text-lg font-bold text-slate-900">Berita Lainnya</h2>
-            <div className="mt-4 space-y-4">
+        <aside className="space-y-4 lg:col-span-4">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <h2 className="text-lg font-extrabold text-[#072E29]">Berita Lainnya</h2>
+            <div className="mt-4 space-y-3">
               {lainnya.length === 0 ? (
-                <p className="text-sm text-slate-500">Belum ada berita lainnya.</p>
+                <p className="text-sm text-slate-600">Belum ada berita lainnya.</p>
               ) : (
                 lainnya.map((item) => (
                   <Link
                     key={item.id}
                     href={`/berita/${item.slug}`}
-                    className="block rounded-xl border border-slate-100 p-3 transition hover:border-emerald-200 hover:bg-emerald-50/50"
+                    className="block rounded-xl border border-stone-200 p-3.5 transition hover:border-teal-700/40 hover:bg-teal-50/40"
                   >
-                    <time className="text-xs text-emerald-700">
+                    <time className="text-xs font-bold text-amber-700">
                       {formatTanggalIndonesia(item.tanggal_terbit)}
                     </time>
                     <h3 className="mt-1 line-clamp-2 text-sm font-bold text-slate-900">

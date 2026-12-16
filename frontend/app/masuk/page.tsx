@@ -40,7 +40,6 @@ export default function MasukPage() {
         return;
       }
 
-      // Verifikasi apakah akun berstatus staf (is_staff=True)
       const meRes = await fetch(`${getPublicApiUrl()}/api/auth/me/`, {
         headers: { Authorization: `Bearer ${data.access}` },
       });
@@ -61,64 +60,70 @@ export default function MasukPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-          Dashboard Pengurus
-        </span>
-        <h1 className="mt-1 text-2xl font-extrabold text-slate-900">Masuk ke Panel Kelola</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Gunakan akun pengurus (staf) untuk mengelola berita dan pesan masuk.
-        </p>
+    <div className="mx-auto max-w-md px-4 py-14 sm:px-6 sm:py-20">
+      <div className="overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-sm">
+        <div className="bg-[#072E29] px-6 py-6 text-white sm:px-8">
+          <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
+            Portal Pengurus Staf
+          </span>
+          <h1 className="mt-1.5 text-2xl font-extrabold text-white">Masuk ke Panel Kelola</h1>
+          <p className="mt-1.5 text-sm text-stone-200">
+            Autentikasi JWT khusus pengurus staf BMT Amanah Ummah.
+          </p>
+        </div>
 
-        {error && (
-          <div
-            role="alert"
-            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm text-red-800"
-          >
-            {error}
-          </div>
-        )}
+        <div className="p-6 sm:p-8">
+          {error && (
+            <div
+              role="alert"
+              className="mb-5 rounded-xl border border-red-300 bg-red-50 p-3.5 text-sm font-medium text-red-900"
+            >
+              {error}
+            </div>
+          )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          <div>
-            <label htmlFor="username" className="block text-sm font-semibold text-slate-800">
-              Username
-            </label>
-            <input
-              id="username"
-              type="text"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-              autoComplete="username"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label htmlFor="username" className="block text-sm font-bold text-slate-900">
+                Username
+              </label>
+              <input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Masukkan username staf"
+                required
+                autoComplete="username"
+                className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+              />
+            </div>
 
-          <div>
-            <label htmlFor="password" className="block text-sm font-semibold text-slate-800">
-              Kata Sandi
-            </label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              autoComplete="current-password"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
-            />
-          </div>
+            <div>
+              <label htmlFor="password" className="block text-sm font-bold text-slate-900">
+                Kata Sandi
+              </label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Masukkan kata sandi"
+                required
+                autoComplete="current-password"
+                className="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60"
-          >
-            {loading ? "Memverifikasi..." : "Masuk"}
-          </button>
-        </form>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-xl bg-[#0C4A42] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
+            >
+              {loading ? "Memverifikasi..." : "Masuk ke Dashboard"}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   );

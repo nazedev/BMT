@@ -44,43 +44,55 @@ export default async function LayananDetailPage({
 
   const layanan = res.data;
   const imgUrl = normalizeMediaUrl(layanan.gambar);
+  const isGraphicBanner = Boolean(imgUrl && imgUrl.toLowerCase().endsWith(".png"));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <Link
         href="/layanan"
-        className="text-sm font-semibold text-emerald-700 hover:underline"
+        className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
       >
-        ← Kembali ke Daftar Layanan
+        <span aria-hidden="true">←</span>
+        <span>Kembali ke Daftar Layanan</span>
       </Link>
 
-      <article className="mt-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <article className="mt-6 overflow-hidden rounded-3xl border border-stone-200 bg-white shadow-xs">
         {imgUrl && (
-          <img
-            src={imgUrl}
-            alt={layanan.nama}
-            className="max-h-96 w-full object-cover"
-          />
+          <div className="aspect-[16/9] w-full overflow-hidden border-b border-stone-100 bg-stone-100">
+            <img
+              src={imgUrl}
+              alt={layanan.nama}
+              className={`h-full w-full ${
+                isGraphicBanner ? "object-contain bg-stone-50" : "object-cover"
+              }`}
+            />
+          </div>
         )}
         <div className="p-6 sm:p-8">
-          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-[#0C4A42]">
+            Layanan BMT Amanah Ummah
+          </span>
+          <h1 className="mt-3 text-2xl font-extrabold text-[#072E29] sm:text-3xl">
             {layanan.nama}
           </h1>
-          <p className="mt-3 text-base font-medium text-emerald-800">{layanan.ringkasan}</p>
-          <div className="mt-6 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
+          <p className="mt-3 text-base font-semibold text-slate-700">{layanan.ringkasan}</p>
+          <hr className="my-6 border-stone-200" />
+          <div className="whitespace-pre-line text-sm leading-relaxed text-slate-800 sm:text-base">
             {layanan.deskripsi}
           </div>
 
-          <div className="mt-8 rounded-xl bg-emerald-50 p-5">
-            <p className="text-sm font-semibold text-emerald-950">
-              Tertarik menggunakan layanan ini?
-            </p>
-            <p className="mt-1 text-sm text-emerald-800">
-              Silakan kunjungi kantor layanan terdekat atau kirim pesan melalui halaman kontak.
-            </p>
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-teal-900/15 bg-teal-50/70 p-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-extrabold text-[#072E29]">
+                Ingin mengetahui persyaratan layanan ini?
+              </p>
+              <p className="mt-1 text-sm text-slate-700">
+                Hubungi kantor layanan terdekat atau kirim pertanyaan melalui halaman kontak.
+              </p>
+            </div>
             <Link
               href="/kontak"
-              className="mt-3 inline-block rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+              className="shrink-0 rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072E29]"
             >
               Hubungi Kami
             </Link>
