@@ -297,3 +297,78 @@ class PortalAPITestCase(APITestCase):
         past = self.client.get('/api/agenda/?waktu=selesai').data
         self.assertEqual(len(past), 2)
         self.assertEqual(past[0]['nama_kegiatan'], 'Agenda Selesai Lebih Baru')
+
+    def test_root_index_returns_200_json(self):
+        res = self.client.get('/')
+        self.assertEqual(res.status_code, status.HTTP_200_OK)
+        self.assertEqual(res.json()['status'], 'ok')
+        self.assertEqual(res.json()['endpoints']['docs'], '/api/docs/')
+
+    def test_newly_published_berita_visible_immediately(self):
+        """Regression test: BeritaPublikViewSet harus mengevaluasi timezone.now() per request."""
+        baru = Berita.objects.create(
+            judul='Berita Baru Setelah Server Berjalan',
+            ringkasan='Ringkasan berita baru.',
+            isi='Isi berita yang baru diterbitkan saat server sudah menyala.',
+            tanggal_terbit=timezone.now(),
+            status_terbit=Berita.Status.TERBIT,
+        )
+        res_list = self.client.get('/api/berita/')
+        self.assertEqual(res_list.status_code, status.HTTP_200_OK)
+        slugs = [item['slug'] for item in res_list.data['results']]
+        self.assertIn(baru.slug, slugs)
+
+        res_detail = self.client.get(f'/api/berita/{baru.slug}/')
+        self.assertEqual(res_detail.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_detail.data['judul'], baru.judul)
+
+    def test_long_duplicate_slug_respects_max_length(self):
+        long_title = 'Judul Berita Sangat Panjang ' * 15
+        b1 = Berita.objects.create(
+            judul=long_title[:255],
+            ringkasan='Ringkasan 1',
+            isi='Isi 1',
+            status_terbit=Berita.Status.TERBIT,
+        )
+        b2 = Berita.objects.create(
+            judul=long_title[:255],
+            ringkasan='Ringkasan 2',
+            isi='Isi 2',
+            status_terbit=Berita.Status.TERBIT,
+        )
+        max_len = Berita._meta.get_field('slug').max_length
+        self.assertLessEqual(len(b1.slug), max_len)
+        self.assertLessEqual(len(b2.slug), max_len)
+        self.assertNotEqual(b1.slug, b2.slug)
+
+    def test_kelola_berita_rejects_oversized_image(self):
+        self.client.force_authenticate(user=self.staff_user)
+        buf = BytesIO()
+        Image.new('RGB', (40, 40), color=(12, 74, 66)).save(buf, format='PNG')
+        oversized_bytes = buf.getvalue() + (b'\x00' * (4 * 1024 * 1024 + 1024))
+        big_file = SimpleUploadedFile('besar.png', oversized_bytes, content_type='image/png')
+        res = self.client.post(
+            '/api/kelola/berita/',
+            {
+                'judul': 'Berita Gambar Terlalu Besar',
+                'ringkasan': 'Ringkasan gambar besar.',
+                'isi': 'Isi berita gambar terlalu besar.',
+                'status_terbit': 'terbit',
+                'gambar_sampul': big_file,
+            },
+            format='multipart',
+        )
+        self.assertEqual(res.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn('gambar_sampul', res.data)
+
+    def test_pesan_masuk_admin_strictly_read_only(self):
+        from django.contrib.admin.sites import AdminSite
+        from django.test import RequestFactory
+        from .admin import PesanMasukAdmin
+
+        admin_view = PesanMasukAdmin(PesanMasuk, AdminSite())
+        req = RequestFactory().get('/admin/')
+        req.user = self.staff_user
+        self.assertFalse(admin_view.has_add_permission(req))
+        self.assertFalse(admin_view.has_change_permission(req))
+        self.assertFalse(admin_view.has_delete_permission(req))
