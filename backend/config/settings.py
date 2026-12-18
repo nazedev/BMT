@@ -17,6 +17,10 @@ def _split_csv(value: str) -> list[str]:
     return [item.strip() for item in value.split(',') if item.strip()]
 
 
+def _split_origins(value: str) -> list[str]:
+    return [item.strip().rstrip('/') for item in value.split(',') if item.strip()]
+
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-local-dev-only-change-in-production',
@@ -28,11 +32,11 @@ ALLOWED_HOSTS = _split_csv(
     os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,api')
 )
 
-CSRF_TRUSTED_ORIGINS = _split_csv(
+CSRF_TRUSTED_ORIGINS = _split_origins(
     os.environ.get('CSRF_TRUSTED_ORIGINS', 'http://localhost:8000,http://127.0.0.1:8000')
 )
 
-CORS_ALLOWED_ORIGINS = _split_csv(
+CORS_ALLOWED_ORIGINS = _split_origins(
     os.environ.get('CORS_ALLOWED_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000')
 )
 CORS_ALLOW_ALL_ORIGINS = False
@@ -85,13 +89,17 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 DATABASE_URL = os.environ.get('DATABASE_URL', '').strip()
 if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.parse(
-            DATABASE_URL,
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
-    }
+    db_config = dj_database_url.parse(
+        DATABASE_URL,
+        conn_max_age=0,
+        conn_health_checks=True,
+    )
+    db_config['DISABLE_SERVER_SIDE_CURSORS'] = True
+    db_options = db_config.setdefault('OPTIONS', {})
+    # Kompatibel dengan Supabase PgBouncer Transaction Pooler (port 6543) + Vercel Serverless
+    if ':6543/' in DATABASE_URL:
+        db_options['prepare_threshold'] = None
+    DATABASES = {'default': db_config}
 else:
     DATABASES = {
         'default': {
@@ -181,8 +189,4 @@ SPECTACULAR_SETTINGS = {
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
