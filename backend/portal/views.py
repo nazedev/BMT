@@ -69,13 +69,15 @@ class LayananViewSet(viewsets.ReadOnlyModelViewSet):
 class BeritaPublikViewSet(viewsets.ReadOnlyModelViewSet):
     """Daftar berita terbit (6/halaman, mendukung pencarian) dan detail berita."""
 
-    queryset = Berita.objects.terbit()
     serializer_class = BeritaSerializer
     permission_classes = [AllowAny]
     lookup_field = 'slug'
     pagination_class = BeritaPagination
     filter_backends = [filters.SearchFilter]
     search_fields = ['judul', 'isi']
+
+    def get_queryset(self):
+        return Berita.objects.terbit()
 
 
 @extend_schema(

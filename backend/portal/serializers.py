@@ -59,6 +59,9 @@ class LayananSerializer(serializers.ModelSerializer):
         fields = ['id', 'nama', 'slug', 'ringkasan', 'deskripsi', 'gambar', 'urutan']
 
 
+MAX_IMAGE_UPLOAD_BYTES = 4 * 1024 * 1024  # 4 MB (aman untuk batas payload Vercel)
+
+
 class BeritaSerializer(serializers.ModelSerializer):
     class Meta:
         model = Berita
@@ -73,6 +76,11 @@ class BeritaSerializer(serializers.ModelSerializer):
             'status_terbit',
         ]
         read_only_fields = ['id', 'slug']
+
+    def validate_gambar_sampul(self, value):
+        if value and value.size > MAX_IMAGE_UPLOAD_BYTES:
+            raise serializers.ValidationError('Ukuran gambar sampul maksimal 4 MB.')
+        return value
 
 
 class AgendaSerializer(serializers.ModelSerializer):
