@@ -16,10 +16,12 @@ export default async function BeritaPage({
   searchParams: Promise<{ page?: string; q?: string }>;
 }) {
   const params = await searchParams;
-  const page = Math.max(1, Number(params.page || "1") || 1);
+  const rawPage = Number(params.page || "1");
+  const page = Number.isFinite(rawPage) && rawPage >= 1 ? Math.floor(rawPage) : 1;
   const query = (params.q || "").trim();
 
   const res = await getBerita(page, query);
+  const isOutOfRangePage = res.status === 404 && page > 1;
   const beritaList = res.data?.results || [];
   const totalCount = res.data?.count || 0;
   const totalPages = Math.max(1, Math.ceil(totalCount / 6));
@@ -78,7 +80,19 @@ export default async function BeritaPage({
           </div>
         )}
 
-        {res.error ? (
+        {isOutOfRangePage ? (
+          <div className="rounded-2xl border border-dashed border-stone-300 bg-white p-8 text-center">
+            <p className="text-sm font-semibold text-slate-700">
+              Halaman berita {page} tidak tersedia.
+            </p>
+            <Link
+              href={buildPageHref(1)}
+              className="mt-4 inline-block rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072E29]"
+            >
+              Kembali ke Halaman 1
+            </Link>
+          </div>
+        ) : res.error ? (
           <ErrorAlert message={res.error} />
         ) : beritaList.length === 0 ? (
           <EmptyState message="Tidak ada berita yang sesuai dengan pencarian Anda." />
