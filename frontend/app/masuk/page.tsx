@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { getPublicApiUrl } from "@/lib/api";
+import { getPublicApiUrl } from "@/lib/utils";
 import { clearTokens, getAccessToken, saveTokens } from "@/lib/auth";
 
 export default function MasukPage() {

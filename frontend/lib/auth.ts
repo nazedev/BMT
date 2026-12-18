@@ -1,33 +1,51 @@
-import { getPublicApiUrl } from "./api";
+import { getPublicApiUrl } from "./utils";
 
 const ACCESS_TOKEN_KEY = "bmt_aum_access_token";
 const REFRESH_TOKEN_KEY = "bmt_aum_refresh_token";
 
+let inFlightRefresh: Promise<string | null> | null = null;
+
 export function saveTokens(access: string, refresh?: string): void {
   if (typeof window === "undefined") return;
-  localStorage.setItem(ACCESS_TOKEN_KEY, access);
-  if (refresh) {
-    localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
+  try {
+    localStorage.setItem(ACCESS_TOKEN_KEY, access);
+    if (refresh) {
+      localStorage.setItem(REFRESH_TOKEN_KEY, refresh);
+    }
+  } catch {
+    // Abaikan jika browser memblokir storage (mis. private mode ketat)
   }
 }
 
 export function getAccessToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(ACCESS_TOKEN_KEY);
+  try {
+    return localStorage.getItem(ACCESS_TOKEN_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function getRefreshToken(): string | null {
   if (typeof window === "undefined") return null;
-  return localStorage.getItem(REFRESH_TOKEN_KEY);
+  try {
+    return localStorage.getItem(REFRESH_TOKEN_KEY);
+  } catch {
+    return null;
+  }
 }
 
 export function clearTokens(): void {
   if (typeof window === "undefined") return;
-  localStorage.removeItem(ACCESS_TOKEN_KEY);
-  localStorage.removeItem(REFRESH_TOKEN_KEY);
+  try {
+    localStorage.removeItem(ACCESS_TOKEN_KEY);
+    localStorage.removeItem(REFRESH_TOKEN_KEY);
+  } catch {
+    // Abaikan kegagalan storage
+  }
 }
 
-async function tryRefreshToken(): Promise<string | null> {
+async function performRefreshToken(): Promise<string | null> {
   const refresh = getRefreshToken();
   if (!refresh) return null;
 
@@ -51,6 +69,15 @@ async function tryRefreshToken(): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+async function tryRefreshToken(): Promise<string | null> {
+  if (!inFlightRefresh) {
+    inFlightRefresh = performRefreshToken().finally(() => {
+      inFlightRefresh = null;
+    });
+  }
+  return inFlightRefresh;
 }
 
 export async function authFetch(path: string, init: RequestInit = {}): Promise<Response> {
