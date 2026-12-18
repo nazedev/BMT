@@ -5,13 +5,16 @@ from django.utils.text import slugify
 
 
 def generate_unique_slug(instance, source_text: str) -> str:
-    """Generate a unique slug for a model instance from source_text."""
-    base_slug = slugify(source_text) or 'item'
+    """Generate a unique slug for a model instance within field max_length."""
+    max_length = instance._meta.get_field('slug').max_length
+    base_slug = (slugify(source_text) or 'item')[:max_length].rstrip('-') or 'item'
     slug = base_slug
     model_class = instance.__class__
     counter = 2
     while model_class.objects.filter(slug=slug).exclude(pk=instance.pk).exists():
-        slug = f'{base_slug}-{counter}'
+        suffix = f'-{counter}'
+        trimmed = base_slug[: max_length - len(suffix)].rstrip('-') or 'item'
+        slug = f'{trimmed}{suffix}'
         counter += 1
     return slug
 
