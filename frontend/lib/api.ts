@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type {
   Agenda,
   Berita,
@@ -7,10 +8,16 @@ import type {
   Profil,
   TautanTerkait,
 } from "./types";
+import {
+  formatTanggalIndonesia,
+  getPublicApiUrl,
+  isPngBannerUrl,
+  normalizeMediaUrl,
+} from "./utils";
 
-export function getPublicApiUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/+$/, "");
-}
+export { formatTanggalIndonesia, getPublicApiUrl, isPngBannerUrl, normalizeMediaUrl };
+
+const FETCH_TIMEOUT_MS = 15000;
 
 export function getApiBaseUrl(): string {
   if (typeof window === "undefined") {
@@ -23,25 +30,22 @@ export function getApiBaseUrl(): string {
   return getPublicApiUrl();
 }
 
-export function normalizeMediaUrl(url: string | null | undefined): string | null {
-  if (!url) return null;
-  const internalUrl = (process.env.API_INTERNAL_URL || "").replace(/\/+$/, "");
-  const publicUrl = getPublicApiUrl();
-  if (internalUrl && url.startsWith(internalUrl)) {
-    return publicUrl + url.slice(internalUrl.length);
-  }
-  return url;
-}
-
 export async function fetchApi<T>(
   path: string,
   options?: RequestInit
 ): Promise<{ data: T | null; error: string | null; status: number }> {
   const baseUrl = getApiBaseUrl();
   try {
+    const signal =
+      options?.signal ??
+      (typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+        ? AbortSignal.timeout(FETCH_TIMEOUT_MS)
+        : undefined);
+
     const res = await fetch(`${baseUrl}${path}`, {
       cache: "no-store",
       ...options,
+      signal,
     });
     if (!res.ok) {
       return {
@@ -64,55 +68,31 @@ export async function fetchApi<T>(
   }
 }
 
-export async function getProfil() {
-  return fetchApi<Profil>("/api/profil/");
-}
+export const getProfil = cache(async () => fetchApi<Profil>("/api/profil/"));
 
-export async function getPengurus() {
-  return fetchApi<Pengurus[]>("/api/pengurus/");
-}
+export const getPengurus = cache(async () => fetchApi<Pengurus[]>("/api/pengurus/"));
 
-export async function getLayanan() {
-  return fetchApi<Layanan[]>("/api/layanan/");
-}
+export const getLayanan = cache(async () => fetchApi<Layanan[]>("/api/layanan/"));
 
-export async function getLayananDetail(slug: string) {
-  return fetchApi<Layanan>(`/api/layanan/${encodeURIComponent(slug)}/`);
-}
+export const getLayananDetail = cache(async (slug: string) =>
+  fetchApi<Layanan>(`/api/layanan/${encodeURIComponent(slug)}/`)
+);
 
-export async function getBerita(page = 1, search = "") {
+export const getBerita = cache(async (page = 1, search = "") => {
   const params = new URLSearchParams();
   params.set("page", String(page));
   if (search.trim()) {
     params.set("search", search.trim());
   }
   return fetchApi<PaginatedResponse<Berita>>(`/api/berita/?${params.toString()}`);
-}
+});
 
-export async function getBeritaDetail(slug: string) {
-  return fetchApi<Berita>(`/api/berita/${encodeURIComponent(slug)}/`);
-}
+export const getBeritaDetail = cache(async (slug: string) =>
+  fetchApi<Berita>(`/api/berita/${encodeURIComponent(slug)}/`)
+);
 
-export async function getAgenda(waktu: "akan-datang" | "selesai") {
-  return fetchApi<Agenda[]>(`/api/agenda/?waktu=${waktu}`);
-}
+export const getAgenda = cache(async (waktu: "akan-datang" | "selesai") =>
+  fetchApi<Agenda[]>(`/api/agenda/?waktu=${waktu}`)
+);
 
-export async function getTautan() {
-  return fetchApi<TautanTerkait[]>("/api/tautan/");
-}
-
-export function formatTanggalIndonesia(isoString: string, withTime = false): string {
-  const date = new Date(isoString);
-  if (Number.isNaN(date.getTime())) return isoString;
-  const options: Intl.DateTimeFormatOptions = {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Jakarta",
-  };
-  if (withTime) {
-    options.hour = "2-digit";
-    options.minute = "2-digit";
-  }
-  return new Intl.DateTimeFormat("id-ID", options).format(date);
-}
+export const getTautan = cache(async () => fetchApi<TautanTerkait[]>("/api/tautan/"));
