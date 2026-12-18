@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { formatTanggalIndonesia, normalizeMediaUrl } from "@/lib/api";
+import { formatTanggalIndonesia, normalizeMediaUrl } from "@/lib/utils";
 import { authFetch, clearTokens, getAccessToken } from "@/lib/auth";
 import type { Berita, PesanMasuk } from "@/lib/types";
 
@@ -25,6 +25,8 @@ export default function KelolaPage() {
   const [gambarFile, setGambarFile] = useState<File | null>(null);
   const [fileInputKey, setFileInputKey] = useState(0);
   const [savingBerita, setSavingBerita] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [togglingPesanId, setTogglingPesanId] = useState<number | null>(null);
 
   const loadDashboardData = useCallback(async () => {
     try {
@@ -136,6 +138,10 @@ export default function KelolaPage() {
       }
 
       if (!res.ok) {
+        if (res.status === 413) {
+          setErrorMsg("Ukuran berkas gambar terlalu besar untuk server (maksimal 4 MB).");
+          return;
+        }
         const errData = await res.json().catch(() => ({}));
         if (errData?.detail) {
           setErrorMsg(String(errData.detail));
@@ -145,7 +151,7 @@ export default function KelolaPage() {
             .join(" | ");
           setErrorMsg(`Validasi gagal — ${details}`);
         } else {
-          setErrorMsg("Gagal menyimpan berita. Periksa kembali isian formulir.");
+          setErrorMsg(`Gagal menyimpan berita (HTTP ${res.status}). Periksa kembali isian formulir.`);
         }
         return;
       }
@@ -161,9 +167,11 @@ export default function KelolaPage() {
   }
 
   async function handleDeleteBerita(id: number, title: string) {
+    if (deletingId !== null) return;
     if (!window.confirm(`Hapus berita "${title}"?`)) return;
     setErrorMsg(null);
     setStatusMsg(null);
+    setDeletingId(id);
 
     try {
       const res = await authFetch(`/api/kelola/berita/${id}/`, {
@@ -175,18 +183,25 @@ export default function KelolaPage() {
         return;
       }
       if (!res.ok) {
-        setErrorMsg("Gagal menghapus berita.");
+        setErrorMsg(`Gagal menghapus berita (HTTP ${res.status}).`);
         return;
+      }
+      if (editingId === id) {
+        resetForm();
       }
       setStatusMsg("Berita berhasil dihapus.");
       await loadDashboardData();
     } catch {
       setErrorMsg("Gagal terhubung ke server saat menghapus berita.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
   async function handleTandaiDibaca(id: number, currentStatus: boolean) {
+    if (togglingPesanId === id) return;
     setErrorMsg(null);
+    setTogglingPesanId(id);
     try {
       const res = await authFetch(`/api/kelola/pesan/${id}/`, {
         method: "PATCH",
@@ -199,12 +214,14 @@ export default function KelolaPage() {
         return;
       }
       if (!res.ok) {
-        setErrorMsg("Gagal memperbarui status pesan.");
+        setErrorMsg(`Gagal memperbarui status pesan (HTTP ${res.status}).`);
         return;
       }
       await loadDashboardData();
     } catch {
       setErrorMsg("Gagal terhubung ke server saat memperbarui pesan.");
+    } finally {
+      setTogglingPesanId(null);
     }
   }
 
@@ -319,6 +336,7 @@ export default function KelolaPage() {
                 value={judul}
                 onChange={(e) => setJudul(e.target.value)}
                 placeholder="Masukkan judul berita"
+                maxLength={255}
                 required
                 className={inputClass}
               />
@@ -334,6 +352,7 @@ export default function KelolaPage() {
                 value={ringkasan}
                 onChange={(e) => setRingkasan(e.target.value)}
                 placeholder="Ringkasan 1–2 kalimat untuk tampilan kartu"
+                maxLength={350}
                 required
                 className={inputClass}
               />
@@ -456,10 +475,11 @@ export default function KelolaPage() {
                         </button>
                         <button
                           type="button"
+                          disabled={deletingId === item.id}
                           onClick={() => handleDeleteBerita(item.id, item.judul)}
-                          className="flex-1 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100"
+                          className="flex-1 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
                         >
-                          Hapus
+                          {deletingId === item.id ? "Menghapus..." : "Hapus"}
                         </button>
                       </div>
                     </div>
@@ -520,10 +540,11 @@ export default function KelolaPage() {
                             </button>
                             <button
                               type="button"
+                              disabled={deletingId === item.id}
                               onClick={() => handleDeleteBerita(item.id, item.judul)}
-                              className="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100"
+                              className="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
                             >
-                              Hapus
+                              {deletingId === item.id ? "Menghapus..." : "Hapus"}
                             </button>
                           </td>
                         </tr>
@@ -586,10 +607,15 @@ export default function KelolaPage() {
 
                     <button
                       type="button"
+                      disabled={togglingPesanId === msg.id}
                       onClick={() => handleTandaiDibaca(msg.id, msg.sudah_dibaca)}
-                      className="shrink-0 rounded-lg border-2 border-[#0C4A42] bg-white px-3 py-1.5 text-xs font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white"
+                      className="shrink-0 rounded-lg border-2 border-[#0C4A42] bg-white px-3 py-1.5 text-xs font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white disabled:opacity-60"
                     >
-                      {msg.sudah_dibaca ? "Tandai Belum Dibaca" : "Tandai Sudah Dibaca"}
+                      {togglingPesanId === msg.id
+                        ? "Menyimpan..."
+                        : msg.sudah_dibaca
+                          ? "Tandai Belum Dibaca"
+                          : "Tandai Sudah Dibaca"}
                     </button>
                   </div>
                   <p className="mt-3 whitespace-pre-line break-words text-sm text-slate-800">

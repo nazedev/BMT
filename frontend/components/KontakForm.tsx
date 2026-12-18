@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { getPublicApiUrl } from "@/lib/api";
+import { getPublicApiUrl } from "@/lib/utils";
 
 type FieldErrors = Record<string, string[] | string>;
 
@@ -96,6 +96,7 @@ export default function KontakForm() {
           value={nama}
           onChange={(e) => setNama(e.target.value)}
           placeholder="Masukkan nama lengkap Anda"
+          maxLength={120}
           required
           className={inputClass}
         />
@@ -132,6 +133,7 @@ export default function KontakForm() {
           value={subjek}
           onChange={(e) => setSubjek(e.target.value)}
           placeholder="Contoh: Informasi Simpanan / Pembiayaan"
+          maxLength={200}
           required
           className={inputClass}
         />
