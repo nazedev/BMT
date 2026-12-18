@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
-import { getLayanan, normalizeMediaUrl } from "@/lib/api";
+import { getLayanan, isPngBannerUrl, normalizeMediaUrl } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
@@ -41,7 +41,7 @@ export default async function LayananPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {layananList.map((item, idx) => {
               const imgUrl = normalizeMediaUrl(item.gambar);
-              const isGraphicBanner = Boolean(imgUrl && imgUrl.toLowerCase().endsWith(".png"));
+              const isGraphicBanner = isPngBannerUrl(imgUrl);
               return (
                 <Link
                   key={item.id}
@@ -63,7 +63,7 @@ export default async function LayananPage() {
                       </div>
                     )}
                     <span className="absolute top-3 left-3 rounded-lg bg-[#072E29]/90 px-2.5 py-1 text-xs font-extrabold text-amber-300">
-                      0{idx + 1}
+                      {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">

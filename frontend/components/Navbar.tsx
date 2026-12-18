@@ -88,7 +88,11 @@ export default function Navbar({
           })}
           <Link
             href="/kelola"
-            className="ml-2 inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C4A42] px-4 py-1.5 text-sm font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white"
+            className={`ml-2 inline-flex items-center gap-1.5 rounded-full border-2 border-[#0C4A42] px-4 py-1.5 text-sm font-bold transition ${
+              pathname === "/kelola" || pathname === "/masuk"
+                ? "bg-[#0C4A42] text-white"
+                : "text-[#0C4A42] hover:bg-[#0C4A42] hover:text-white"
+            }`}
           >
             <span>Portal Pengurus</span>
           </Link>

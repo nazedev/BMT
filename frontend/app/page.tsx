@@ -7,6 +7,7 @@ import {
   getBerita,
   getLayanan,
   getProfil,
+  isPngBannerUrl,
   normalizeMediaUrl,
 } from "@/lib/api";
 
@@ -185,7 +186,7 @@ export default async function HomePage() {
             <div className="grid gap-6 md:grid-cols-3">
               {layananList.map((item, idx) => {
                 const imgUrl = normalizeMediaUrl(item.gambar);
-                const isGraphicBanner = Boolean(imgUrl && imgUrl.toLowerCase().endsWith(".png"));
+                const isGraphicBanner = isPngBannerUrl(imgUrl);
                 return (
                   <Link
                     key={item.id}
@@ -207,7 +208,7 @@ export default async function HomePage() {
                         </div>
                       )}
                       <span className="absolute top-3 left-3 rounded-lg bg-[#072E29]/90 px-2.5 py-1 text-xs font-extrabold text-amber-300">
-                        0{idx + 1}
+                        {String(idx + 1).padStart(2, "0")}
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
