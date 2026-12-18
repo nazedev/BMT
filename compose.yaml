@@ -26,6 +26,7 @@ services:
       SECRET_KEY: docker-dev-secret-key-ganti-di-produksi
       DEBUG: "False"
       DATABASE_URL: postgres://postgres:postgres_dev_password@db:5432/bmt_aum
+      USE_S3_MEDIA: "False"
       ALLOWED_HOSTS: localhost,127.0.0.1,api
       CSRF_TRUSTED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
       CORS_ALLOWED_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
