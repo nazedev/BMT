@@ -1,3 +1,4 @@
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import type { Profil, TautanTerkait } from "@/lib/types";
 
@@ -30,15 +31,20 @@ export default function Footer({
             </div>
           </div>
 
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-stone-200">
-            {profil?.alamat ||
-              "Jl. Slamet Riyadi No. 292, Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
-          </p>
-          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-stone-200">
+          <p className="mt-4 flex max-w-md items-start gap-2 text-sm leading-relaxed text-stone-200">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
             <span>
+              {profil?.alamat ||
+                "Jl. Slamet Riyadi No. 292, Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
+            </span>
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-stone-200">
+            <span className="inline-flex items-center gap-1.5">
+              <Phone className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
               <strong className="text-white">Telp:</strong> {profil?.telepon || "(0271) 744063"}
             </span>
-            <span className="break-all">
+            <span className="inline-flex items-center gap-1.5 break-all">
+              <Mail className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
               <strong className="text-white">Email:</strong> {profil?.email || "recruitment@bmtaum.co.id"}
             </span>
           </div>
@@ -89,10 +95,13 @@ export default function Footer({
                     href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 transition hover:text-white hover:underline"
+                    className="group inline-flex items-start gap-1.5 transition hover:text-white hover:underline"
                   >
+                    <ArrowUpRight
+                      className="mt-0.5 h-4 w-4 shrink-0 text-amber-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
                     <span>{item.nama}</span>
-                    <span aria-hidden="true">↗</span>
                   </a>
                 </li>
               ))}

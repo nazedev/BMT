@@ -1,3 +1,4 @@
+import { CalendarClock, CheckCircle2, Clock, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
 import { formatTanggalIndonesia, getAgenda } from "@/lib/api";
@@ -53,7 +54,7 @@ export default async function AgendaPage() {
         {/* Agenda Akan Datang */}
         <section>
           <div className="flex items-center gap-2.5">
-            <span className="h-3 w-3 rounded-full bg-[#0C4A42]" aria-hidden="true" />
+            <CalendarClock className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-[#072E29]">Agenda Akan Datang</h2>
           </div>
 
@@ -79,8 +80,15 @@ export default async function AgendaPage() {
                       </div>
                       <div className="min-w-0 flex-1">
                         <h3 className="text-lg font-bold text-slate-900">{item.nama_kegiatan}</h3>
-                        <p className="mt-1 text-sm font-semibold text-[#0C4A42]">
-                          {formatTanggalIndonesia(item.waktu_mulai, true)} WIB · {item.tempat}
+                        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-[#0C4A42]">
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                            <span>{formatTanggalIndonesia(item.waktu_mulai, true)} WIB</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-slate-700">
+                            <MapPin className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                            <span>{item.tempat}</span>
+                          </span>
                         </p>
                         {item.keterangan && (
                           <p className="mt-2 text-sm text-slate-700">{item.keterangan}</p>
@@ -97,7 +105,7 @@ export default async function AgendaPage() {
         {/* Agenda Sudah Terlaksana */}
         <section>
           <div className="flex items-center gap-2.5">
-            <span className="h-3 w-3 rounded-full bg-amber-600" aria-hidden="true" />
+            <CheckCircle2 className="h-5 w-5 text-amber-700" aria-hidden="true" />
             <h2 className="text-xl font-extrabold text-[#072E29]">Agenda Sudah Terlaksana</h2>
           </div>
 
@@ -124,14 +132,22 @@ export default async function AgendaPage() {
                         </span>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <span className="inline-block rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
-                          Terlaksana
+                        <span className="inline-flex items-center gap-1 rounded-full bg-stone-100 px-2.5 py-0.5 text-[11px] font-bold text-slate-700">
+                          <CheckCircle2 className="h-3 w-3 text-[#0C4A42]" aria-hidden="true" />
+                          <span>Terlaksana</span>
                         </span>
                         <h3 className="mt-1.5 text-base font-bold text-slate-900">
                           {item.nama_kegiatan}
                         </h3>
-                        <p className="mt-1 text-xs font-semibold text-slate-600">
-                          {formatTanggalIndonesia(item.waktu_mulai, true)} WIB · {item.tempat}
+                        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
+                          <span className="inline-flex items-center gap-1">
+                            <Clock className="h-3.5 w-3.5 text-[#0C4A42]" aria-hidden="true" />
+                            <span>{formatTanggalIndonesia(item.waktu_mulai, true)} WIB</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                            <span>{item.tempat}</span>
+                          </span>
                         </p>
                         {item.keterangan && (
                           <p className="mt-2 text-sm text-slate-700">{item.keterangan}</p>

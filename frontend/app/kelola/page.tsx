@@ -1,5 +1,23 @@
 "use client";
 
+import {
+  AlertCircle,
+  Calendar,
+  CheckCircle2,
+  FileEdit,
+  Image as ImageIcon,
+  LayoutDashboard,
+  LogOut,
+  Mail,
+  MailCheck,
+  MailOpen,
+  Newspaper,
+  Pencil,
+  Plus,
+  Save,
+  Trash2,
+  X,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { formatTanggalIndonesia, normalizeMediaUrl } from "@/lib/utils";
@@ -250,8 +268,9 @@ export default function KelolaPage() {
       <section className="border-b border-stone-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-8 sm:px-6">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
-              Dashboard Pengurus Staf
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
+              <LayoutDashboard className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Dashboard Pengurus Staf</span>
             </span>
             <h1 className="mt-1 text-2xl font-extrabold text-[#072E29] sm:text-3xl">
               Kelola Berita &amp; Pesan Masuk
@@ -260,9 +279,10 @@ export default function KelolaPage() {
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-800 transition hover:bg-red-100"
+            className="inline-flex items-center gap-2 rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-sm font-bold text-red-800 transition hover:bg-red-100"
           >
-            Keluar (Logout)
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            <span>Keluar (Logout)</span>
           </button>
         </div>
       </section>
@@ -270,57 +290,80 @@ export default function KelolaPage() {
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6">
         {/* Ringkasan Statistik Dashboard */}
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Total Berita
-            </p>
-            <p className="mt-1 text-2xl font-extrabold text-[#0C4A42]">{beritaList.length}</p>
+          <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Total Berita
+              </p>
+              <p className="mt-1 text-2xl font-extrabold text-[#0C4A42]">{beritaList.length}</p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-[#0C4A42]">
+              <Newspaper className="h-5 w-5" aria-hidden="true" />
+            </div>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Berita Draf
-            </p>
-            <p className="mt-1 text-2xl font-extrabold text-amber-700">{draftCount}</p>
+          <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Berita Draf
+              </p>
+              <p className="mt-1 text-2xl font-extrabold text-amber-700">{draftCount}</p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-700">
+              <FileEdit className="h-5 w-5" aria-hidden="true" />
+            </div>
           </div>
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
-              Pesan Belum Dibaca
-            </p>
-            <p className="mt-1 text-2xl font-extrabold text-[#072E29]">{unreadCount}</p>
+          <div className="flex items-center justify-between rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-600">
+                Pesan Belum Dibaca
+              </p>
+              <p className="mt-1 text-2xl font-extrabold text-[#072E29]">{unreadCount}</p>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-stone-100 text-[#072E29]">
+              <Mail className="h-5 w-5" aria-hidden="true" />
+            </div>
           </div>
         </div>
 
         {statusMsg && (
           <div
             role="status"
-            className="rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
+            className="flex items-start gap-2.5 rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
           >
-            {statusMsg}
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0C4A42]" aria-hidden="true" />
+            <span>{statusMsg}</span>
           </div>
         )}
 
         {errorMsg && (
           <div
             role="alert"
-            className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
+            className="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
           >
-            {errorMsg}
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+            <span>{errorMsg}</span>
           </div>
         )}
 
         {/* Form Tambah / Ubah Berita */}
         <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-extrabold text-[#072E29]">
-              {editingId ? "Ubah Berita" : "Tambah Berita Baru"}
+            <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#072E29]">
+              {editingId ? (
+                <Pencil className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+              ) : (
+                <Plus className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+              )}
+              <span>{editingId ? "Ubah Berita" : "Tambah Berita Baru"}</span>
             </h2>
             {editingId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-stone-200"
+                className="inline-flex items-center gap-1 rounded-lg bg-stone-100 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-stone-200"
               >
-                Batal Ubah
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Batal Ubah</span>
               </button>
             )}
           </div>
@@ -406,9 +449,12 @@ export default function KelolaPage() {
               <button
                 type="submit"
                 disabled={savingBerita}
-                className="rounded-xl bg-[#0C4A42] px-6 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0C4A42] px-6 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
               >
-                {savingBerita ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan Berita"}
+                <Save className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {savingBerita ? "Menyimpan..." : editingId ? "Simpan Perubahan" : "Simpan Berita"}
+                </span>
               </button>
             </div>
           </form>
@@ -443,8 +489,8 @@ export default function KelolaPage() {
                             className="h-14 w-20 shrink-0 rounded-lg object-cover object-top"
                           />
                         ) : (
-                          <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-stone-200 text-[10px] font-semibold text-slate-600">
-                            Tanpa foto
+                          <div className="flex h-14 w-20 shrink-0 items-center justify-center rounded-lg bg-stone-200 text-slate-500">
+                            <ImageIcon className="h-5 w-5" aria-hidden="true" />
                           </div>
                         )}
                         <div className="min-w-0 flex-1">
@@ -460,8 +506,9 @@ export default function KelolaPage() {
                           <h3 className="mt-1 break-words text-sm font-bold text-slate-900">
                             {item.judul}
                           </h3>
-                          <p className="mt-0.5 text-xs text-slate-600">
-                            {formatTanggalIndonesia(item.tanggal_terbit)}
+                          <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-slate-600">
+                            <Calendar className="h-3 w-3" aria-hidden="true" />
+                            <span>{formatTanggalIndonesia(item.tanggal_terbit)}</span>
                           </p>
                         </div>
                       </div>
@@ -469,17 +516,19 @@ export default function KelolaPage() {
                         <button
                           type="button"
                           onClick={() => startEdit(item)}
-                          className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
                         >
-                          Ubah
+                          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Ubah</span>
                         </button>
                         <button
                           type="button"
                           disabled={deletingId === item.id}
                           onClick={() => handleDeleteBerita(item.id, item.judul)}
-                          className="flex-1 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
+                          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
                         >
-                          {deletingId === item.id ? "Menghapus..." : "Hapus"}
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>{deletingId === item.id ? "Menghapus..." : "Hapus"}</span>
                         </button>
                       </div>
                     </div>
@@ -534,17 +583,19 @@ export default function KelolaPage() {
                             <button
                               type="button"
                               onClick={() => startEdit(item)}
-                              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 hover:bg-stone-100"
                             >
-                              Ubah
+                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>Ubah</span>
                             </button>
                             <button
                               type="button"
                               disabled={deletingId === item.id}
                               onClick={() => handleDeleteBerita(item.id, item.judul)}
-                              className="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-bold text-red-800 hover:bg-red-100 disabled:opacity-60"
                             >
-                              {deletingId === item.id ? "Menghapus..." : "Hapus"}
+                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{deletingId === item.id ? "Menghapus..." : "Hapus"}</span>
                             </button>
                           </td>
                         </tr>
@@ -609,13 +660,20 @@ export default function KelolaPage() {
                       type="button"
                       disabled={togglingPesanId === msg.id}
                       onClick={() => handleTandaiDibaca(msg.id, msg.sudah_dibaca)}
-                      className="shrink-0 rounded-lg border-2 border-[#0C4A42] bg-white px-3 py-1.5 text-xs font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white disabled:opacity-60"
+                      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border-2 border-[#0C4A42] bg-white px-3 py-1.5 text-xs font-bold text-[#0C4A42] transition hover:bg-[#0C4A42] hover:text-white disabled:opacity-60"
                     >
-                      {togglingPesanId === msg.id
-                        ? "Menyimpan..."
-                        : msg.sudah_dibaca
-                          ? "Tandai Belum Dibaca"
-                          : "Tandai Sudah Dibaca"}
+                      {msg.sudah_dibaca ? (
+                        <MailOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        <MailCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      )}
+                      <span>
+                        {togglingPesanId === msg.id
+                          ? "Menyimpan..."
+                          : msg.sudah_dibaca
+                            ? "Tandai Belum Dibaca"
+                            : "Tandai Sudah Dibaca"}
+                      </span>
                     </button>
                   </div>
                   <p className="mt-3 whitespace-pre-line break-words text-sm text-slate-800">

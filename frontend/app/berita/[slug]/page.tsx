@@ -1,3 +1,4 @@
+import { ArrowLeft, Calendar, Clock, Newspaper } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,9 +61,9 @@ export default async function BeritaDetailPage({
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
       <Link
         href="/berita"
-        className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
+        className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0C4A42] hover:underline"
       >
-        <span aria-hidden="true">←</span>
+        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
         <span>Kembali ke Indeks Berita</span>
       </Link>
 
@@ -78,8 +79,9 @@ export default async function BeritaDetailPage({
             </div>
           )}
           <div className="p-6 sm:p-8">
-            <time className="text-xs font-bold uppercase tracking-wider text-amber-700">
-              {formatTanggalIndonesia(berita.tanggal_terbit, true)} WIB
+            <time className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{formatTanggalIndonesia(berita.tanggal_terbit, true)} WIB</span>
             </time>
             <h1 className="mt-2 text-2xl font-extrabold leading-snug text-[#072E29] sm:text-3xl">
               {berita.judul}
@@ -94,7 +96,10 @@ export default async function BeritaDetailPage({
 
         <aside className="space-y-4 lg:col-span-4">
           <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
-            <h2 className="text-lg font-extrabold text-[#072E29]">Berita Lainnya</h2>
+            <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#072E29]">
+              <Newspaper className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+              <span>Berita Lainnya</span>
+            </h2>
             <div className="mt-4 space-y-3">
               {lainnya.length === 0 ? (
                 <p className="text-sm text-slate-600">Belum ada berita lainnya.</p>
@@ -105,8 +110,9 @@ export default async function BeritaDetailPage({
                     href={`/berita/${item.slug}`}
                     className="block rounded-xl border border-stone-200 p-3.5 transition hover:border-teal-700/40 hover:bg-teal-50/40"
                   >
-                    <time className="text-xs font-bold text-amber-700">
-                      {formatTanggalIndonesia(item.tanggal_terbit)}
+                    <time className="inline-flex items-center gap-1 text-xs font-bold text-amber-700">
+                      <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{formatTanggalIndonesia(item.tanggal_terbit)}</span>
                     </time>
                     <h3 className="mt-1 line-clamp-2 text-sm font-bold text-slate-900">
                       {item.judul}

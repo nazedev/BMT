@@ -1,3 +1,14 @@
+import {
+  ArrowRight,
+  Building2,
+  Calendar,
+  Camera,
+  Clock,
+  Layers,
+  MapPin,
+  Newspaper,
+  PhoneCall,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
@@ -90,15 +101,17 @@ export default async function HomePage() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link
                 href="/layanan"
-                className="inline-flex items-center justify-center rounded-xl bg-[#0C4A42] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#072E29]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#0C4A42] px-6 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#072E29]"
               >
-                Lihat Layanan Syariah
+                <Layers className="h-4 w-4" aria-hidden="true" />
+                <span>Lihat Layanan Syariah</span>
               </Link>
               <Link
                 href="/kontak"
-                className="inline-flex items-center justify-center rounded-xl border-2 border-stone-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition hover:border-[#0C4A42] hover:text-[#0C4A42]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-stone-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 transition hover:border-[#0C4A42] hover:text-[#0C4A42]"
               >
-                Hubungi Kantor Layanan
+                <PhoneCall className="h-4 w-4" aria-hidden="true" />
+                <span>Hubungi Kantor Layanan</span>
               </Link>
             </div>
 
@@ -142,11 +155,13 @@ export default async function HomePage() {
                 )}
               </div>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-slate-600">
-                <span className="font-semibold text-slate-800">
-                  Kantor Layanan KSPPS BMT Amanah Ummah
+                <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
+                  <Building2 className="h-3.5 w-3.5 text-[#0C4A42]" aria-hidden="true" />
+                  <span>Kantor Layanan KSPPS BMT Amanah Ummah</span>
                 </span>
-                <span className="rounded-full bg-amber-50 px-2.5 py-0.5 font-semibold text-amber-800">
-                  Sumber foto: bmtaum.co.id
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 font-semibold text-amber-800">
+                  <Camera className="h-3 w-3" aria-hidden="true" />
+                  <span>Sumber foto: bmtaum.co.id</span>
                 </span>
               </div>
             </div>
@@ -170,10 +185,10 @@ export default async function HomePage() {
           </div>
           <Link
             href="/layanan"
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0C4A42] hover:underline"
           >
             <span>Semua Layanan</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
 
@@ -207,20 +222,20 @@ export default async function HomePage() {
                           {item.nama}
                         </div>
                       )}
-                      <span className="absolute top-3 left-3 rounded-lg bg-[#072E29]/90 px-2.5 py-1 text-xs font-extrabold text-amber-300">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-bold text-slate-900 group-hover:text-[#0C4A42]">
+                      <span className="inline-flex w-fit items-center rounded-md bg-teal-50 px-2.5 py-0.5 text-xs font-extrabold text-[#0C4A42]">
+                        Layanan {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <h3 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-[#0C4A42]">
                         {item.nama}
                       </h3>
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                         {item.ringkasan}
                       </p>
-                      <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-[#0C4A42]">
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-[#0C4A42]">
                         <span>Pelajari detail</span>
-                        <span aria-hidden="true">→</span>
+                        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </Link>
@@ -247,10 +262,10 @@ export default async function HomePage() {
           </div>
           <Link
             href="/berita"
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0C4A42] hover:underline"
           >
             <span>Indeks Berita</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
 
@@ -280,11 +295,15 @@ export default async function HomePage() {
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-2 text-xs font-bold text-amber-700">
-                      <span>BERITA UTAMA</span>
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-700">
+                      <span className="inline-flex items-center gap-1">
+                        <Newspaper className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>BERITA UTAMA</span>
+                      </span>
                       <span aria-hidden="true">·</span>
-                      <time className="text-slate-600">
-                        {formatTanggalIndonesia(beritaUtama.tanggal_terbit)}
+                      <time className="inline-flex items-center gap-1 text-slate-600">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{formatTanggalIndonesia(beritaUtama.tanggal_terbit)}</span>
                       </time>
                     </div>
                     <h3 className="mt-2 text-xl font-extrabold leading-snug text-slate-900 group-hover:text-[#0C4A42] sm:text-2xl">
@@ -355,10 +374,10 @@ export default async function HomePage() {
           </div>
           <Link
             href="/agenda"
-            className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0C4A42] hover:underline"
           >
             <span>Lihat Semua Agenda</span>
-            <span aria-hidden="true">→</span>
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
 
@@ -377,9 +396,10 @@ export default async function HomePage() {
               </div>
               <Link
                 href="/agenda"
-                className="shrink-0 rounded-xl bg-stone-100 px-4 py-2.5 text-sm font-bold text-[#0C4A42] hover:bg-stone-200"
+                className="group inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-stone-100 px-4 py-2.5 text-sm font-bold text-[#0C4A42] hover:bg-stone-200"
               >
-                Lihat Arsip Agenda →
+                <span>Lihat Arsip Agenda</span>
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
             </div>
           ) : (
@@ -401,8 +421,15 @@ export default async function HomePage() {
                       <h3 className="text-base font-bold text-slate-900">
                         {item.nama_kegiatan}
                       </h3>
-                      <p className="mt-1 text-xs font-semibold text-slate-600">
-                        {formatTanggalIndonesia(item.waktu_mulai, true)} WIB · {item.tempat}
+                      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5 text-[#0C4A42]" aria-hidden="true" />
+                          <span>{formatTanggalIndonesia(item.waktu_mulai, true)} WIB</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <MapPin className="h-3.5 w-3.5 text-amber-700" aria-hidden="true" />
+                          <span>{item.tempat}</span>
+                        </span>
                       </p>
                       {item.keterangan && (
                         <p className="mt-1.5 text-sm text-slate-600">{item.keterangan}</p>

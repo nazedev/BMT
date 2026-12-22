@@ -1,3 +1,4 @@
+import { ArrowLeft, Layers, PhoneCall } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -50,9 +51,9 @@ export default async function LayananDetailPage({
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
       <Link
         href="/layanan"
-        className="inline-flex items-center gap-1 text-sm font-bold text-[#0C4A42] hover:underline"
+        className="group inline-flex items-center gap-1.5 text-sm font-bold text-[#0C4A42] hover:underline"
       >
-        <span aria-hidden="true">←</span>
+        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" aria-hidden="true" />
         <span>Kembali ke Daftar Layanan</span>
       </Link>
 
@@ -69,8 +70,9 @@ export default async function LayananDetailPage({
           </div>
         )}
         <div className="p-6 sm:p-8">
-          <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-[#0C4A42]">
-            Layanan BMT Amanah Ummah
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-[#0C4A42]">
+            <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Layanan BMT Amanah Ummah</span>
           </span>
           <h1 className="mt-3 text-2xl font-extrabold text-[#072E29] sm:text-3xl">
             {layanan.nama}
@@ -92,9 +94,10 @@ export default async function LayananDetailPage({
             </div>
             <Link
               href="/kontak"
-              className="shrink-0 rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072E29]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#072E29]"
             >
-              Hubungi Kami
+              <PhoneCall className="h-4 w-4" aria-hidden="true" />
+              <span>Hubungi Kami</span>
             </Link>
           </div>
         </div>

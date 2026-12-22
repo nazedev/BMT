@@ -1,5 +1,6 @@
 "use client";
 
+import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { getPublicApiUrl } from "@/lib/utils";
 
@@ -71,18 +72,20 @@ export default function KontakForm() {
       {successMsg && (
         <div
           role="status"
-          className="rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
+          className="flex items-start gap-2.5 rounded-xl border border-teal-300 bg-teal-50 p-4 text-sm font-semibold text-[#072E29]"
         >
-          {successMsg}
+          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0C4A42]" aria-hidden="true" />
+          <span>{successMsg}</span>
         </div>
       )}
 
       {generalError && (
         <div
           role="alert"
-          className="rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
+          className="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 p-4 text-sm font-medium text-red-900"
         >
-          {generalError}
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+          <span>{generalError}</span>
         </div>
       )}
 
@@ -163,9 +166,10 @@ export default function KontakForm() {
       <button
         type="submit"
         disabled={submitting}
-        className="w-full rounded-xl bg-[#0C4A42] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0C4A42] px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-[#072E29] disabled:opacity-60"
       >
-        {submitting ? "Mengirim Pesan..." : "Kirim Pesan"}
+        <Send className="h-4 w-4" aria-hidden="true" />
+        <span>{submitting ? "Mengirim Pesan..." : "Kirim Pesan"}</span>
       </button>
     </form>
   );

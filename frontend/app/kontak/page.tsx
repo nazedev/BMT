@@ -1,3 +1,4 @@
+import { Building2, Clock, Mail, MapPin, MessageSquare, Phone } from "lucide-react";
 import type { Metadata } from "next";
 import KontakForm from "@/components/KontakForm";
 import { ErrorAlert } from "@/components/StatusMessage";
@@ -47,30 +48,45 @@ export default async function KontakPage() {
               <ErrorAlert message={profilRes.error} />
             ) : (
               <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-                <h2 className="text-lg font-extrabold text-[#072E29]">Kantor Pusat Kartasura</h2>
+                <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#072E29]">
+                  <Building2 className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+                  <span>Kantor Pusat Kartasura</span>
+                </h2>
                 <dl className="mt-4 space-y-4 text-sm">
                   <div>
-                    <dt className="font-bold text-slate-900">Alamat</dt>
-                    <dd className="mt-1 text-slate-700">
+                    <dt className="flex items-center gap-1.5 font-bold text-slate-900">
+                      <MapPin className="h-4 w-4 text-[#0C4A42]" aria-hidden="true" />
+                      <span>Alamat</span>
+                    </dt>
+                    <dd className="mt-1 pl-5.5 text-slate-700">
                       {profil?.alamat ||
                         "Jl. Slamet Riyadi No. 292, Gumpang, Kec. Kartasura, Kab. Sukoharjo, Jawa Tengah 57169"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-slate-900">Telepon Resmi</dt>
-                    <dd className="mt-1 font-semibold text-[#0C4A42]">
+                    <dt className="flex items-center gap-1.5 font-bold text-slate-900">
+                      <Phone className="h-4 w-4 text-[#0C4A42]" aria-hidden="true" />
+                      <span>Telepon Resmi</span>
+                    </dt>
+                    <dd className="mt-1 pl-5.5 font-semibold text-[#0C4A42]">
                       {profil?.telepon || "(0271) 744063"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-slate-900">Email Publikasi Resmi</dt>
-                    <dd className="mt-1 break-all text-slate-700">
+                    <dt className="flex items-center gap-1.5 font-bold text-slate-900">
+                      <Mail className="h-4 w-4 text-[#0C4A42]" aria-hidden="true" />
+                      <span>Email Publikasi Resmi</span>
+                    </dt>
+                    <dd className="mt-1 break-all pl-5.5 text-slate-700">
                       {profil?.email || "recruitment@bmtaum.co.id"}
                     </dd>
                   </div>
                   <div>
-                    <dt className="font-bold text-slate-900">Jam Layanan</dt>
-                    <dd className="mt-1 text-slate-700">
+                    <dt className="flex items-center gap-1.5 font-bold text-slate-900">
+                      <Clock className="h-4 w-4 text-[#0C4A42]" aria-hidden="true" />
+                      <span>Jam Layanan</span>
+                    </dt>
+                    <dd className="mt-1 pl-5.5 text-slate-700">
                       {profil?.jam_layanan ||
                         "Belum tersedia secara eksplisit di situs resmi (hubungi kantor layanan terdekat)."}
                     </dd>
@@ -80,15 +96,19 @@ export default async function KontakPage() {
             )}
 
             <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">
-              <h2 className="text-base font-extrabold text-[#072E29]">
-                Jaringan 7 Kantor Cabang (bmtaum.co.id)
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-[#072E29]">
+                <MapPin className="h-4.5 w-4.5 text-amber-700" aria-hidden="true" />
+                <span>Jaringan 7 Kantor Cabang (bmtaum.co.id)</span>
               </h2>
               <ul className="mt-4 divide-y divide-stone-100 text-xs sm:text-sm">
                 {KANTOR_CABANG.map((cab) => (
                   <li key={cab.nama} className="py-2.5 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-baseline justify-between gap-1">
                       <span className="font-bold text-slate-900">{cab.nama}</span>
-                      <span className="font-semibold text-[#0C4A42]">{cab.telp}</span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#0C4A42]">
+                        <Phone className="h-3 w-3" aria-hidden="true" />
+                        <span>{cab.telp}</span>
+                      </span>
                     </div>
                     <p className="mt-0.5 text-slate-600">{cab.lokasi}</p>
                   </li>
@@ -98,7 +118,10 @@ export default async function KontakPage() {
           </div>
 
           <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-7 lg:col-span-7">
-            <h2 className="text-xl font-extrabold text-[#072E29]">Kirim Pesan Langsung</h2>
+            <h2 className="flex items-center gap-2 text-xl font-extrabold text-[#072E29]">
+              <MessageSquare className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+              <span>Kirim Pesan Langsung</span>
+            </h2>
             <p className="mt-1 mb-6 text-sm text-slate-600">
               Pesan Anda akan diteruskan langsung ke dashboard pengurus BMT Amanah Ummah.
             </p>

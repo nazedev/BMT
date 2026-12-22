@@ -1,3 +1,4 @@
+import { ArrowRight, Layers } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
@@ -58,24 +59,25 @@ export default async function LayananPage() {
                         }`}
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center bg-teal-50 px-4 text-center text-sm font-bold text-[#0C4A42]">
-                        {item.nama}
+                      <div className="flex h-full flex-col items-center justify-center gap-2 bg-teal-50 px-4 text-center text-sm font-bold text-[#0C4A42]">
+                        <Layers className="h-7 w-7 text-teal-800/70" aria-hidden="true" />
+                        <span>{item.nama}</span>
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 rounded-lg bg-[#072E29]/90 px-2.5 py-1 text-xs font-extrabold text-amber-300">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <h2 className="text-lg font-bold text-slate-900 group-hover:text-[#0C4A42]">
+                    <span className="inline-flex w-fit items-center rounded-md bg-teal-50 px-2.5 py-0.5 text-xs font-extrabold text-[#0C4A42]">
+                      Layanan {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <h2 className="mt-2 text-lg font-bold text-slate-900 group-hover:text-[#0C4A42]">
                       {item.nama}
                     </h2>
                     <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                       {item.ringkasan}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-bold text-[#0C4A42]">
+                    <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-[#0C4A42]">
                       <span>Lihat Detail</span>
-                      <span aria-hidden="true">→</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                   </div>
                 </Link>

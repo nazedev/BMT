@@ -1,5 +1,6 @@
 "use client";
 
+import { MapPin, Menu, Phone, ShieldCheck, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -38,9 +39,15 @@ export default function Navbar({
             <span>KSPPS BMT Amanah Ummah · Amal Usaha Ekonomi Syariah Sejak 1999</span>
           </div>
           <div className="hidden items-center gap-4 text-teal-100 sm:flex">
-            <span>Kartasura, Sukoharjo</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+              <span>Kartasura, Sukoharjo</span>
+            </span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-white">Telp: {telepon || "(0271) 744063"}</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-white">
+              <Phone className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
+              <span>{telepon || "(0271) 744063"}</span>
+            </span>
           </div>
         </div>
       </div>
@@ -94,6 +101,7 @@ export default function Navbar({
                 : "text-[#0C4A42] hover:bg-[#0C4A42] hover:text-white"
             }`}
           >
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" />
             <span>Portal Pengurus</span>
           </Link>
         </nav>
@@ -107,13 +115,9 @@ export default function Navbar({
           className="inline-flex items-center justify-center rounded-xl border border-stone-300 bg-white p-2.5 text-slate-800 hover:bg-stone-100 lg:hidden"
         >
           {menuOpen ? (
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="h-5 w-5" aria-hidden="true" />
           ) : (
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <Menu className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
       </div>
@@ -146,9 +150,10 @@ export default function Navbar({
             <Link
               href="/kelola"
               onClick={() => setMenuOpen(false)}
-              className="rounded-xl bg-amber-700 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-800"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-amber-700 px-4 py-2.5 text-center text-sm font-bold text-white hover:bg-amber-800"
             >
-              Portal Pengurus (/kelola)
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              <span>Portal Pengurus (/kelola)</span>
             </Link>
           </div>
         </nav>

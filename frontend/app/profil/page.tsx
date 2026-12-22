@@ -1,3 +1,4 @@
+import { Building2, Calendar, Eye, History, Target, Users } from "lucide-react";
 import type { Metadata } from "next";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
 import { getPengurus, getProfil, normalizeMediaUrl } from "@/lib/api";
@@ -53,7 +54,10 @@ export default async function ProfilPage() {
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-7">
               <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-7">
-                <h2 className="text-xl font-extrabold text-[#072E29]">Tentang BMT Amanah Ummah</h2>
+                <h2 className="flex items-center gap-2.5 text-xl font-extrabold text-[#072E29]">
+                  <Building2 className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+                  <span>Tentang BMT Amanah Ummah</span>
+                </h2>
                 <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
                   {profil.tentang}
                 </p>
@@ -61,9 +65,13 @@ export default async function ProfilPage() {
 
               <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-xl font-extrabold text-[#072E29]">Sejarah Pendirian</h2>
-                  <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-                    Berdiri 5 Oktober 1999
+                  <h2 className="flex items-center gap-2.5 text-xl font-extrabold text-[#072E29]">
+                    <History className="h-5 w-5 text-[#0C4A42]" aria-hidden="true" />
+                    <span>Sejarah Pendirian</span>
+                  </h2>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
+                    <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Berdiri 5 Oktober 1999</span>
                   </span>
                 </div>
                 <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700 sm:text-base">
@@ -74,8 +82,9 @@ export default async function ProfilPage() {
 
             <div className="space-y-6 lg:col-span-5">
               <section className="rounded-2xl bg-[#072E29] p-6 text-white shadow-sm sm:p-7">
-                <span className="text-xs font-bold uppercase tracking-widest text-amber-300">
-                  Visi Lembaga
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-300">
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                  <span>Visi Lembaga</span>
                 </span>
                 <p className="mt-3 text-lg font-bold leading-snug text-white">
                   &ldquo;{profil.visi}&rdquo;
@@ -83,8 +92,9 @@ export default async function ProfilPage() {
               </section>
 
               <section className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-7">
-                <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
-                  Misi Lembaga
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-amber-700">
+                  <Target className="h-4 w-4" aria-hidden="true" />
+                  <span>Misi Lembaga</span>
                 </span>
                 <ol className="mt-4 list-decimal space-y-3 pl-5 text-sm leading-relaxed text-slate-700 sm:text-base">
                   {profil.misi_list.map((misi, idx) => (
@@ -107,8 +117,9 @@ export default async function ProfilPage() {
               <span className="text-xs font-bold uppercase tracking-widest text-amber-700">
                 Tata Kelola &amp; Kepemimpinan
               </span>
-              <h2 className="mt-1 text-2xl font-extrabold text-[#072E29]">
-                Struktur Pengurus, Pengawas &amp; DPS
+              <h2 className="mt-1 flex items-center gap-2.5 text-2xl font-extrabold text-[#072E29]">
+                <Users className="h-6 w-6 text-[#0C4A42]" aria-hidden="true" />
+                <span>Struktur Pengurus, Pengawas &amp; DPS</span>
               </h2>
               <p className="mt-1 text-sm text-slate-600">
                 Susunan resmi KSPPS BMT Amanah Ummah (Sumber: bmtaum.co.id/struktur/).

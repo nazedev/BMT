@@ -1,3 +1,12 @@
+import {
+  ArrowRight,
+  Calendar,
+  ChevronLeft,
+  ChevronRight,
+  Newspaper,
+  RotateCcw,
+  Search,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EmptyState, ErrorAlert } from "@/components/StatusMessage";
@@ -50,18 +59,25 @@ export default async function BeritaPage({
           </div>
 
           <form method="GET" action="/berita" className="flex w-full max-w-md gap-2">
-            <input
-              type="search"
-              name="q"
-              defaultValue={query}
-              placeholder="Cari judul atau isi berita..."
-              className="w-full rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20"
-            />
+            <div className="relative flex-1">
+              <Search
+                className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                name="q"
+                defaultValue={query}
+                placeholder="Cari judul atau isi berita..."
+                className="w-full rounded-xl border border-stone-300 bg-white py-2.5 pr-4 pl-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#0C4A42] focus:outline-none focus:ring-2 focus:ring-teal-700/20"
+              />
+            </div>
             <button
               type="submit"
-              className="shrink-0 rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#072E29]"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#0C4A42] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#072E29]"
             >
-              Cari
+              <Search className="h-4 w-4" aria-hidden="true" />
+              <span>Cari</span>
             </button>
           </form>
         </div>
@@ -74,8 +90,12 @@ export default async function BeritaPage({
               Hasil pencarian untuk:{" "}
               <strong className="text-slate-900">&ldquo;{query}&rdquo;</strong> ({totalCount} berita)
             </span>
-            <Link href="/berita" className="font-bold text-[#0C4A42] hover:underline">
-              Reset Pencarian
+            <Link
+              href="/berita"
+              className="inline-flex items-center gap-1.5 font-bold text-[#0C4A42] hover:underline"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Reset Pencarian</span>
             </Link>
           </div>
         )}
@@ -115,14 +135,16 @@ export default async function BeritaPage({
                           className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="flex h-full items-center justify-center bg-teal-50 px-4 text-center text-xs font-bold text-[#0C4A42]">
-                          Kabar BMT Amanah Ummah
+                        <div className="flex h-full flex-col items-center justify-center gap-2 bg-teal-50 px-4 text-center text-xs font-bold text-[#0C4A42]">
+                          <Newspaper className="h-7 w-7 text-teal-800/60" aria-hidden="true" />
+                          <span>Kabar BMT Amanah Ummah</span>
                         </div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <time className="text-xs font-bold text-amber-700">
-                        {formatTanggalIndonesia(item.tanggal_terbit)}
+                      <time className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700">
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>{formatTanggalIndonesia(item.tanggal_terbit)}</span>
                       </time>
                       <h2 className="mt-1.5 line-clamp-2 text-lg font-bold text-slate-900 group-hover:text-[#0C4A42]">
                         {item.judul}
@@ -130,8 +152,9 @@ export default async function BeritaPage({
                       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
                         {item.ringkasan}
                       </p>
-                      <span className="mt-auto pt-4 text-xs font-bold text-[#0C4A42]">
-                        Baca selengkapnya →
+                      <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-bold text-[#0C4A42]">
+                        <span>Baca selengkapnya</span>
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                       </span>
                     </div>
                   </Link>
@@ -147,9 +170,10 @@ export default async function BeritaPage({
                 {page > 1 && (
                   <Link
                     href={buildPageHref(page - 1)}
-                    className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-stone-100"
+                    className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-stone-100"
                   >
-                    ← Sebelumnya
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Sebelumnya</span>
                   </Link>
                 )}
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
@@ -168,9 +192,10 @@ export default async function BeritaPage({
                 {page < totalPages && (
                   <Link
                     href={buildPageHref(page + 1)}
-                    className="rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-stone-100"
+                    className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-slate-800 hover:bg-stone-100"
                   >
-                    Berikutnya →
+                    <span>Berikutnya</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 )}
               </nav>
