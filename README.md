@@ -16,8 +16,8 @@ Tugas 2 Pemrograman Web berbasis Framework (TIF1336). Proyek ini membangun websi
 
 | Anggota | Ringkasan Kontribusi |
 | --- | --- |
-| Ahmad Jordan Firdausi | Setup monorepo, konfigurasi Django 6 + DRF (`uv`), 7 model data dan panel admin, autentikasi JWT, permission dan throttling, command `seed_data` riil beserta aset gambar, 11 unit test (`APITestCase`), `backend/Dockerfile`, `compose.yaml`, GitHub Actions CI, deployment produksi dan DNS Cloudflare. |
-| Hanif Taufiq Fawwaz | Inisialisasi Next.js App Router + Tailwind CSS, helper API dual-URL dan autentikasi JWT, layout responsif (`Navbar`, `Footer`, halaman 404), halaman publik (`/`, `/profil`, `/layanan`, `/berita`, `/agenda`, `/kontak`), dashboard pengurus (`/masuk`, `/kelola`), `frontend/Dockerfile`, pengujian antarmuka, slide PDF, dan video demo. |
+| Ahmad Jordan Firdausi | Setup monorepo, konfigurasi Django 6 + DRF (`uv`), 7 model data dan panel admin, autentikasi JWT, permission dan throttling, command `seed_data` riil beserta aset gambar, 16 unit test (`APITestCase`), `backend/Dockerfile`, `compose.yaml`, GitHub Actions CI, optimasi PostgreSQL serverless, deployment produksi dan DNS Cloudflare. |
+| Hanif Taufiq Fawwaz | Inisialisasi Next.js App Router + Tailwind CSS + ikon `lucide-react`, helper API dual-URL (`React cache`) dan autentikasi JWT, layout responsif (`Navbar`, `Footer`, halaman 404 dan Error Boundary), halaman publik (`/`, `/profil`, `/layanan`, `/berita`, `/agenda`, `/kontak`), dashboard pengurus (`/masuk`, `/kelola`), `frontend/Dockerfile`, pengujian antarmuka, slide PDF, dan video demo. |
 
 ---
 
@@ -51,7 +51,7 @@ Tugas 2 Pemrograman Web berbasis Framework (TIF1336). Proyek ini membangun websi
 
 ### Kode dan Aset yang Dipakai Ulang dari Tugas 1
 
-Pola konfigurasi koneksi PostgreSQL (`dj-database-url`), penyajian file statis (`WhiteNoise`), konfigurasi object storage S3-compatible (`django-storages`), serta aset vektor `muhammadiyah_logo.svg` mengadaptasi konfigurasi dari proyek Tugas 1 kelompok sebelumnya (`Project Kelompok F` - Website PCM Kartasura).
+Pola konfigurasi koneksi PostgreSQL (`dj-database-url`), penyajian file statis (`WhiteNoise`), konfigurasi object storage S3-compatible (`django-storages`), serta aset vektor `muhammadiyah_logo.svg` mengadaptasi konfigurasi dari proyek Tugas 1 kelompok sebelumnya pada repositori [`nazedev/PCM`](https://github.com/nazedev/PCM) (`Project Kelompok F` - Website PCM Kartasura).
 
 ---
 
@@ -61,7 +61,7 @@ Pola konfigurasi koneksi PostgreSQL (`dj-database-url`), penyajian file statis (
 flowchart LR
     U["Browser Pengguna"] -->|"HTTPS\nbmt-aum.ahmadjordan.my.id"| FE["Frontend\nNext.js App Router\n(Vercel)"]
     FE -->|"REST API + JWT Bearer\napi-bmt-aum.ahmadjordan.my.id"| BE["Backend API\nDjango 6 + DRF\n(Vercel Python Serverless)"]
-    BE -->|"PostgreSQL\nSession Pooler IPv4"| DB[("Database\nSupabase PostgreSQL")]
+    BE -->|"PostgreSQL\nTransaction Pooler :6543"| DB[("Database\nSupabase PostgreSQL")]
     BE -->|"S3 Protocol\ndjango-storages"| S3[("Object Storage\nSupabase Storage")]
 ```
 
@@ -76,14 +76,14 @@ flowchart LR
 │   ├── .env.example
 │   ├── pyproject.toml
 │   └── uv.lock
-├── frontend/                # Proyek Next.js (App Router, TypeScript, Tailwind CSS)
-│   ├── app/                 # Halaman publik (/, /profil, /layanan, /berita, /agenda, /kontak) & pengurus (/masuk, /kelola)
+├── frontend/                # Proyek Next.js (App Router, TypeScript, Tailwind CSS, lucide-react)
+│   ├── app/                 # Halaman publik, dashboard (/masuk, /kelola), not-found.tsx, error.tsx
 │   ├── components/          # Navbar, Footer, KontakForm, StatusMessage
-│   ├── lib/                 # api.ts (dual-URL), auth.ts (JWT), types.ts
+│   ├── lib/                 # api.ts (dual-URL + React cache), utils.ts, auth.ts (JWT), types.ts
 │   ├── Dockerfile
 │   ├── .env.example
 │   └── package-lock.json
-├── .github/workflows/ci.yml # GitHub Actions CI (test backend + lint & build frontend)
+├── .github/workflows/ci.yml # GitHub Actions CI (check & test backend + lint & build frontend)
 ├── compose.yaml             # Orkestrasi Docker (db Postgres 17 + api + web)
 └── README.md
 ```
@@ -93,6 +93,7 @@ flowchart LR
 
 | Method | Endpoint | Akses | Keterangan |
 | --- | --- | --- | --- |
+| `GET` | `/` | Publik | Status layanan API dan tautan ke `/api/`, `/api/docs/`, `/api/schema/`, `/admin/` |
 | `GET` | `/api/profil/` | Publik | Profil tunggal BMT Amanah Ummah (satu objek JSON) |
 | `GET` | `/api/pengurus/` | Publik | Daftar 13 pengurus periode 2026-2030 sesuai urutan tampil |
 | `GET` | `/api/layanan/` dan `/api/layanan/<slug>/` | Publik | Daftar dan detail layanan syariah |
@@ -128,7 +129,7 @@ uv run python manage.py runserver
 - API Publik: `http://localhost:8000/api/`
 - Swagger UI: `http://localhost:8000/api/docs/`
 - Panel Admin Django: `http://localhost:8000/admin/`
-- Pengujian otomatis (11 `APITestCase`):
+- Pengujian otomatis (16 `APITestCase`):
 
 ```bash
 uv run python manage.py test
@@ -191,7 +192,7 @@ Template lengkap variabel environment tersedia di:
 | Layer | Variabel Utama | Keterangan |
 | --- | --- | --- |
 | Backend | `SECRET_KEY`, `DEBUG`, `ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `CORS_ALLOWED_ORIGINS` | Wajib `DEBUG=False` di produksi; CORS hanya mengizinkan domain FE |
-| Backend | `DATABASE_URL` | Kosong untuk SQLite lokal; diisi URI PostgreSQL Session Pooler di produksi |
+| Backend | `DATABASE_URL` | Kosong untuk SQLite lokal; diisi URI PostgreSQL Transaction Pooler (`:6543`) di produksi |
 | Backend | `USE_S3_MEDIA`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_ENDPOINT_URL`, `AWS_S3_REGION_NAME`, `AWS_S3_CUSTOM_DOMAIN` | Konfigurasi Supabase Storage S3 agar gambar unggahan permanen |
 | Frontend | `NEXT_PUBLIC_API_URL`, `API_INTERNAL_URL` | URL publik API (browser) dan URL internal Docker (`http://api:8000`) |
 
@@ -206,18 +207,19 @@ Template lengkap variabel environment tersedia di:
 | Frontend (Root: `frontend/`) | Vercel (Next.js) | `https://bmt-aum.ahmadjordan.my.id` |
 | Backend API (Root: `backend/`) | Vercel (Python WSGI) | `https://api-bmt-aum.ahmadjordan.my.id` |
 | Dokumentasi API | Vercel (drf-spectacular) | `https://api-bmt-aum.ahmadjordan.my.id/api/docs/` |
-| Database | Supabase | PostgreSQL (Session Pooler IPv4, `ap-southeast-1`) |
+| Database | Supabase | PostgreSQL (Transaction Pooler IPv4 port `6543`, `ap-southeast-1`) |
 | Object Storage Media | Supabase Storage | Protokol S3 (`bmt-aum-media`, public bucket) |
 
 **Alasan pemilihan platform:**
-1. **Vercel (Frontend dan Backend):** Mendukung Next.js App Router dan Django Python Serverless dalam satu platform dengan cold start cepat (1-3 detik, menghindari jeda tidur 30-50 detik pada tier gratis platform kontainer) serta penerbitan SSL/HTTPS otomatis untuk domain kustom. Batas payload unggahan 4,5 MB di Vercel telah diantisipasi dengan validasi ukuran gambar maksimal 4 MB di dashboard `/kelola`.
-2. **Supabase (PostgreSQL dan Storage S3):** Menyediakan database PostgreSQL terkelola (dengan Session Pooler IPv4) sekaligus object storage kompatibel S3 dalam satu proyek sehingga gambar unggahan tetap permanen setelah redeploy.
+1. **Vercel (Frontend dan Backend):** Mendukung Next.js App Router dan Django Python Serverless dalam satu platform dengan cold start cepat (1-3 detik, menghindari jeda tidur 30-50 detik pada tier gratis platform kontainer) serta penerbitan SSL/HTTPS otomatis untuk domain kustom. Batas payload unggahan 4,5 MB di Vercel telah diantisipasi dengan validasi ukuran gambar maksimal 4 MB di dashboard `/kelola` dan serializer backend (`BeritaSerializer`).
+2. **Supabase (PostgreSQL dan Storage S3):** Menyediakan database PostgreSQL terkelola (dengan Transaction Pooler IPv4 port `6543`, dipadukan dengan `conn_max_age=0`, `DISABLE_SERVER_SIDE_CURSORS=True`, dan `prepare_threshold=None` agar stabil pada arsitektur serverless) sekaligus object storage kompatibel S3 dalam satu proyek sehingga gambar unggahan tetap permanen setelah redeploy.
 3. **Cloudflare DNS:** Menyediakan pengelolaan record DNS yang cepat dan stabil untuk domain pribadi `.my.id`.
 
 ### Informasi Domain dan Tabel Record DNS
 
 - **Domain Pribadi:** `ahmadjordan.my.id`
-- **Registrar / Pengelola DNS:** Registrar PANDI, manajemen DNS melalui **Cloudflare**
+- **Registrar:** **PT JC Indonesia** (ResellerCamp / Registrar resmi PANDI ID 1)
+- **Pengelola DNS:** **Cloudflare**
 
 | Tipe | Name / Subdomain | Target / Value | Proxy Status Cloudflare |
 | :---: | --- | --- | :---: |
